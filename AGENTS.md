@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+InteractUp content records stay in `src/data/interactUpData.ts` and interactive page areas stay in focused React section components so the supplied ecosystem remains easy to audit and update.
