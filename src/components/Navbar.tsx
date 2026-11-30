@@ -1,0 +1,132 @@
+import { useMemo, useState } from "react";
+import { ArrowUpRight, AudioLines, Search } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { legacyNavItems, navItems, officialWhatsAppUrl } from "@/data/interactUpData";
+
+export function Navbar() {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [teamOpen, setTeamOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const searchItems = useMemo(() => [...navItems, ...legacyNavItems], []);
+  const filteredItems = searchItems.filter((item) =>
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-16 items-center justify-between gap-3">
+          <a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="InteractUp home">
+            <span className="grid size-9 place-items-center rounded-lg border border-moss-border bg-moss-tint text-moss-deep">
+              <AudioLines aria-hidden="true" className="size-5" />
+            </span>
+            <span className="font-headline text-xl font-semibold text-foreground sm:text-2xl">InteractUp</span>
+          </a>
+
+          <div className="hidden items-center gap-2 rounded-full border border-moss-border bg-moss-tint px-3 py-1.5 text-xs font-medium text-moss-deep lg:flex">
+            <span aria-hidden="true" className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+            </span>
+            <span>14+ initiatives · 5,400+ builders</span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Search InteractUp"
+              title="Search InteractUp"
+              onClick={() => setSearchOpen(true)}
+            >
+              <Search aria-hidden="true" />
+            </Button>
+            <Button
+              variant="outline"
+              className="hidden sm:inline-flex"
+              onClick={() => setTeamOpen(true)}
+            >
+              Team login
+            </Button>
+            <Button asChild className="hidden sm:inline-flex">
+              <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">
+                Join WhatsApp <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-2">
+          {navItems.map((item, index) => (
+            <Button
+              key={item.href}
+              asChild
+              size="sm"
+              variant={index === 0 ? "secondary" : "ghost"}
+              className="shrink-0"
+            >
+              <a href={item.href}>{item.label}</a>
+            </Button>
+          ))}
+        </nav>
+      </div>
+
+      <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
+        <DialogContent className="sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle className="font-headline text-2xl">Find your next step</DialogTitle>
+            <DialogDescription>Search programs, pods, leadership, and community links.</DialogDescription>
+          </DialogHeader>
+          <Input
+            autoFocus
+            aria-label="Search pages and programs"
+            placeholder="Try “Mind Nutrients” or “Career Vault”"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <div className="flex max-h-72 flex-col gap-1 overflow-y-auto" role="listbox" aria-label="Search results">
+            {filteredItems.length ? (
+              filteredItems.map((item) => (
+                <a
+                  key={`${item.label}-${item.href}`}
+                  href={item.href}
+                  onClick={() => setSearchOpen(false)}
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {item.label}
+                </a>
+              ))
+            ) : (
+              <p className="px-3 py-5 text-sm text-muted-foreground">No matching sections found.</p>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={teamOpen} onOpenChange={setTeamOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="font-headline text-2xl">Team access</DialogTitle>
+            <DialogDescription>
+              The team portal was not included in the supplied page. Contact the community through its official WhatsApp link for access.
+            </DialogDescription>
+          </DialogHeader>
+          <Button asChild>
+            <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">
+              Open WhatsApp <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+        </DialogContent>
+      </Dialog>
+    </header>
+  );
+}
