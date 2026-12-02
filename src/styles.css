@@ -224,6 +224,10 @@
   animation: ticker-scroll 38s linear infinite;
 }
 
+.ticker-reverse {
+  animation-name: ticker-scroll-reverse;
+}
+
 .ticker-track:hover .ticker-runner,
 .ticker-track:focus-within .ticker-runner {
   animation-play-state: paused;
@@ -266,6 +270,11 @@
 @keyframes ticker-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes ticker-scroll-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 @keyframes sway-gently {
