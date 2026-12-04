@@ -318,7 +318,7 @@ export const careerVaultItems = [
   {
     number: "03",
     title: "Founder & Board Signed LOR",
-    detail: "Personalized recommendations for scholarships, fellowships, and tier-one roles.",
+    detail: "Personalized letters of recommendation for Ivy League, Y Combinator, Rhodes Scholarship, and tier-1 corporate roles.",
     note: "Authored per fellow impact",
   },
   {

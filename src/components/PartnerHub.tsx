@@ -15,6 +15,7 @@ export function PartnerHub() {
   const [organizationType, setOrganizationType] = useState("college");
   const [interest, setInterest] = useState<string>(partnerOptions[0] ?? "Explore another collaboration");
   const [status, setStatus] = useState("");
+  const [preparedUrl, setPreparedUrl] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,8 +27,8 @@ export function PartnerHub() {
       `Email: ${email}`,
       `Interest: ${interest}`,
     ].join("\n");
-    window.open(makeWhatsAppMessageUrl(message), "_blank", "noopener,noreferrer");
-    setStatus("Your inquiry is prepared in WhatsApp. Send the message there to reach InteractUp.");
+    setPreparedUrl(makeWhatsAppMessageUrl(message));
+    setStatus("Your details are ready. Open the WhatsApp draft to send your inquiry.");
   };
 
   return (
@@ -104,7 +105,11 @@ export function PartnerHub() {
               <Input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
             </label>
             <div className="flex flex-col gap-3 border-t border-border pt-4 sm:col-span-2">
-              <Button type="submit" className="sm:self-start"><Send aria-hidden="true" /> Prepare WhatsApp inquiry <ArrowUpRight aria-hidden="true" /></Button>
+              {preparedUrl ? (
+                <Button asChild className="sm:self-start"><a href={preparedUrl} target="_blank" rel="noreferrer"><Send aria-hidden="true" /> Open WhatsApp draft <ArrowUpRight aria-hidden="true" /></a></Button>
+              ) : (
+                <Button type="submit" className="sm:self-start"><Send aria-hidden="true" /> Prepare WhatsApp inquiry <ArrowUpRight aria-hidden="true" /></Button>
+              )}
               <p className="text-[11px] leading-5 text-muted-foreground">Your details are placed into a WhatsApp message; this page does not store or send them.</p>
               {status ? <p role="status" className="text-sm font-medium text-primary">{status}</p> : null}
             </div>

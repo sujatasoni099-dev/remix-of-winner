@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Clock3, Rocket, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Clock3, RotateCcw, Rocket, UsersRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -194,7 +194,7 @@ export function StartupAndCircles() {
                 {startupBenefits.map((benefit) => <li key={benefit} className="flex items-start gap-2 text-xs leading-5 text-muted-foreground"><Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />{benefit}</li>)}
               </ul>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                <span className="font-mono text-[10px] text-muted-foreground">Quarterly Pitch Arena · March 2026</span>
+                <span className="font-mono text-[10px] text-muted-foreground">Quarterly Pitch Arena · March 2026 (past session)</span>
                 <Button asChild><a href={makeWhatsAppMessageUrl("Hi InteractUp, I would like to share a startup pitch deck for the Launchpad.")} target="_blank" rel="noreferrer">Submit pitch deck <ArrowUpRight aria-hidden="true" /></a></Button>
               </div>
             </article>
@@ -278,7 +278,7 @@ function PeerTeachingTimer() {
       </div>
       <div className="flex gap-2">
         <Button size="sm" onClick={() => setRunning((current) => !current)} disabled={secondsLeft === 0}>{running ? "Pause" : secondsLeft === 600 ? "Start 10 min" : "Resume"}</Button>
-        <Button size="icon" variant="outline" title="Reset 10-minute timer" aria-label="Reset 10-minute timer" onClick={reset}><ArrowUpRight aria-hidden="true" className="rotate-180" /></Button>
+        <Button size="icon" variant="outline" title="Reset 10-minute timer" aria-label="Reset 10-minute timer" onClick={reset}><RotateCcw aria-hidden="true" /></Button>
       </div>
       {secondsLeft === 0 ? <p className="w-full text-xs font-medium text-primary" role="status">Peer lesson complete.</p> : null}
     </div>

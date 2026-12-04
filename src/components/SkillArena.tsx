@@ -17,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
-  livePods,
   milestoneOptions,
   officialWhatsAppUrl,
   progressionStages,
@@ -125,12 +124,12 @@ export function SkillArena() {
 
   const startTake = (demo = false) => {
     stopRecognition();
-    setIsComplete(false);
+    setIsComplete(demo);
     setTranscript("");
     setIsDemo(demo);
-    setSecondsLeft(30);
-    setIsRecording(true);
-    setMicMessage(demo ? "Sample mode active" : "Requesting microphone access…");
+    setSecondsLeft(demo ? 0 : 30);
+    setIsRecording(!demo);
+    setMicMessage(demo ? "Sample take complete" : "Requesting microphone access…");
 
     if (demo) {
       setTranscript(demoTranscript);
@@ -271,7 +270,6 @@ export function SkillArena() {
     setStreak((current) => simulateStreakResult(current, "loss"));
   };
 
-  const currentOratoryTime = isComplete ? 30 : 30 - secondsLeft;
   const displayedScores = isComplete
     ? scores
     : { wordsPerMinute: 135, fillerWords: 1, fluency: 94, cohesion: 98 };
@@ -498,7 +496,6 @@ export function SkillArena() {
           </div>
         </div>
 
-        <p className="sr-only" aria-live="polite">Take time {currentOratoryTime} seconds. {isRecording ? "Recording." : ""}</p>
       </div>
     </section>
   );
