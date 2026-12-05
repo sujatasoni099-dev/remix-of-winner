@@ -75,7 +75,7 @@ export function PartnerHub() {
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground">
               Organization type
-              <Select value={organizationType} onValueChange={setOrganizationType}>
+              <Select value={organizationType} onValueChange={(value) => { setOrganizationType(value); setPreparedUrl(""); setStatus(""); }}>
                 <SelectTrigger aria-label="Organization type"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="college">College / University</SelectItem>
@@ -85,7 +85,7 @@ export function PartnerHub() {
             </label>
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground">
               Collaboration interest
-              <Select value={interest} onValueChange={setInterest}>
+              <Select value={interest} onValueChange={(value) => { setInterest(value); setPreparedUrl(""); setStatus(""); }}>
                 <SelectTrigger aria-label="Collaboration interest"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {partnerOptions.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
@@ -94,15 +94,15 @@ export function PartnerHub() {
             </label>
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground sm:col-span-2">
               Organization name
-              <Input required value={organization} onChange={(event) => setOrganization(event.target.value)} placeholder="College, university, or company" />
+              <Input required value={organization} onChange={(event) => { setOrganization(event.target.value); setPreparedUrl(""); setStatus(""); }} placeholder="College, university, or company" />
             </label>
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground">
               Contact name
-              <Input required value={contactName} onChange={(event) => setContactName(event.target.value)} autoComplete="name" />
+              <Input required value={contactName} onChange={(event) => { setContactName(event.target.value); setPreparedUrl(""); setStatus(""); }} autoComplete="name" />
             </label>
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground">
               Email address
-              <Input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
+              <Input required type="email" value={email} onChange={(event) => { setEmail(event.target.value); setPreparedUrl(""); setStatus(""); }} autoComplete="email" />
             </label>
             <div className="flex flex-col gap-3 border-t border-border pt-4 sm:col-span-2">
               {preparedUrl ? (

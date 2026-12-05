@@ -185,6 +185,12 @@
   background: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--paper-shadow);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.paper-cutout:hover,
+.paper-soft:hover {
+  transform: translateY(-2px);
 }
 
 .paper-soft {
@@ -207,6 +213,41 @@
 .photo-cutout:hover {
   transform: translateY(-4px) rotate(0);
   box-shadow: 0 18px 34px -8px color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.waveform-bar {
+  flex: 1 1 0%;
+  max-width: 0.375rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--moss-sage);
+  opacity: 0.9;
+}
+
+.waveform-bar:nth-child(4n + 2) {
+  height: 2rem;
+  background: var(--moss-border);
+}
+
+.waveform-bar:nth-child(5n + 3) {
+  height: 2.75rem;
+}
+
+.waveform-bar:nth-child(7n + 1) {
+  height: 0.65rem;
+  background: var(--moss-tint);
+}
+
+.is-recording .waveform-bar {
+  animation: waveform-pulse 620ms ease-in-out infinite alternate;
+}
+
+.is-recording .waveform-bar:nth-child(3n) {
+  animation-delay: 130ms;
+}
+
+.is-recording .waveform-bar:nth-child(4n + 1) {
+  animation-delay: 260ms;
 }
 
 .tape-strip {
@@ -284,6 +325,11 @@
 
 @keyframes orbit-rotate {
   to { transform: rotate(360deg); }
+}
+
+@keyframes waveform-pulse {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

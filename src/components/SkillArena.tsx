@@ -184,13 +184,13 @@ export function SkillArena() {
 
   const scores = useMemo(() => {
     const words = transcript.trim().split(/\s+/).filter(Boolean);
-    const elapsed = Math.max(1, 30 - secondsLeft);
+    const elapsed = isDemo ? 30 : Math.max(1, 30 - secondsLeft);
     const fillerWords = transcript.match(/\b(um|uh|like)\b/gi)?.length ?? 0;
     const wordsPerMinute = Math.round((words.length * 60) / elapsed);
     const fluency = Math.max(52, Math.min(99, 96 - fillerWords * 7));
     const cohesion = words.length ? Math.min(98, 70 + Math.round(words.length / 2)) : 0;
     return { wordsPerMinute, fillerWords, fluency, cohesion };
-  }, [secondsLeft, transcript]);
+  }, [isDemo, secondsLeft, transcript]);
 
   const activeTopicList = speechTopics[topicCategory];
   const activeTopic = activeTopicList[topicIndex % activeTopicList.length] ?? activeTopicList[0];
@@ -201,7 +201,7 @@ export function SkillArena() {
 
   const chooseTopic = (category: TopicCategory) => {
     setTopicCategory(category);
-    setTopicIndex((current) => (current + 1) % speechTopics[category].length);
+    setTopicIndex((current) => shuffledIndex(current, speechTopics[category].length));
   };
 
   const simulateWin = () => {
@@ -311,7 +311,7 @@ export function SkillArena() {
                 className="shrink-0"
                 title="Shuffle this category's prompt"
                 aria-label="Shuffle prompt"
-                onClick={() => setTopicIndex((current) => (current + 1) % activeTopicList.length)}
+                onClick={() => setTopicIndex((current) => shuffledIndex(current, activeTopicList.length))}
               >
                 <Sparkles aria-hidden="true" />
               </Button>
@@ -512,4 +512,10 @@ function ScoreMetric({ label, value, progress, note }: { label: string; value: s
       <p className="text-[11px] text-muted-foreground">{note}</p>
     </div>
   );
+}
+
+function shuffledIndex(current: number, length: number): number {
+  if (length <= 1) return 0;
+  const next = Math.floor(Math.random() * length);
+  return next === current ? (next + 1) % length : next;
 }
