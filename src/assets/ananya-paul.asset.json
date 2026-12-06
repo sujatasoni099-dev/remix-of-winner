@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "bf8a7194-9570-4ba7-b26a-50309cad57a3",
-  "project_id": "10125785-4def-4cd5-bb90-ce8b8042f4ef",
-  "url": "/__l5e/assets-v1/bf8a7194-9570-4ba7-b26a-50309cad57a3/ananya-paul.jpg",
-  "r2_key": "a/v1/10125785-4def-4cd5-bb90-ce8b8042f4ef/bf8a7194-9570-4ba7-b26a-50309cad57a3/ananya-paul.jpg",
-  "original_filename": "ananya-paul.jpg",
-  "size": 64601,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-29T17:45:45Z"
+  "created_at": "2026-11-29T17:45:45Z",
+  "original_filename": "ananya-paul.jpg",
+  "project_id": "2d21b66a-6279-41aa-af3a-1ed7fcac74d0",
+  "r2_key": "a/v1/2d21b66a-6279-41aa-af3a-1ed7fcac74d0/bf8a7194-9570-4ba7-b26a-50309cad57a3/ananya-paul.jpg",
+  "size": 64601,
+  "url": "/__l5e/assets-v1/bf8a7194-9570-4ba7-b26a-50309cad57a3/ananya-paul.jpg",
+  "version": 1
 }

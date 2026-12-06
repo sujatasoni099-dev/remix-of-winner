@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "10ae149a-0748-423e-a65b-f06e1068b973",
-  "project_id": "10125785-4def-4cd5-bb90-ce8b8042f4ef",
-  "url": "/__l5e/assets-v1/10ae149a-0748-423e-a65b-f06e1068b973/bangalore-mixer.jpg",
-  "r2_key": "a/v1/10125785-4def-4cd5-bb90-ce8b8042f4ef/10ae149a-0748-423e-a65b-f06e1068b973/bangalore-mixer.jpg",
-  "original_filename": "bangalore-mixer.jpg",
-  "size": 69260,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-29T17:45:48Z"
+  "created_at": "2026-11-29T17:45:48Z",
+  "original_filename": "bangalore-mixer.jpg",
+  "project_id": "2d21b66a-6279-41aa-af3a-1ed7fcac74d0",
+  "r2_key": "a/v1/2d21b66a-6279-41aa-af3a-1ed7fcac74d0/10ae149a-0748-423e-a65b-f06e1068b973/bangalore-mixer.jpg",
+  "size": 69260,
+  "url": "/__l5e/assets-v1/10ae149a-0748-423e-a65b-f06e1068b973/bangalore-mixer.jpg",
+  "version": 1
 }
