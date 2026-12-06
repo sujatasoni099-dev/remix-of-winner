@@ -115,6 +115,11 @@
     0 14px 28px -8px color-mix(in oklab, var(--foreground) 9%, transparent),
     0 3px 8px -2px color-mix(in oklab, var(--foreground) 5%, transparent),
     3px 3px 0 0 var(--bg-subtle), 4px 4px 0 0 var(--line-border);
+  --paper-violet: oklch(0.39 0.07 300);
+  --paper-green: oklch(0.47 0.075 150);
+  --paper-ink: oklch(0.985 0.006 90);
+  --paper-muted: oklch(0.91 0.012 90);
+  --paper-accent: oklch(0.96 0.03 91);
 }
 
 .dark {
@@ -162,6 +167,11 @@
     0 14px 28px -8px color-mix(in oklab, var(--foreground) 9%, transparent),
     0 3px 8px -2px color-mix(in oklab, var(--foreground) 5%, transparent),
     3px 3px 0 0 var(--bg-subtle), 4px 4px 0 0 var(--line-border);
+  --paper-violet: oklch(0.31 0.055 300);
+  --paper-green: oklch(0.37 0.055 150);
+  --paper-ink: oklch(0.96 0.008 90);
+  --paper-muted: oklch(0.86 0.012 90);
+  --paper-accent: oklch(0.88 0.04 91);
 }
 
 @layer base {
@@ -183,9 +193,40 @@
 
 .paper-cutout {
   background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--paper-shadow);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  clip-path: polygon(
+    0.8% 2%, 2.1% 1%, 3.6% 2.2%, 5.2% 1.1%, 6.8% 2.1%, 8.5% 0.9%, 10.1% 2%, 11.8% 1%, 13.5% 2.1%, 15.2% 1%, 16.9% 2.1%, 18.6% 0.9%, 20.3% 2%, 22% 1%, 23.7% 2.1%, 25.4% 0.9%, 27.1% 2%, 28.8% 1%, 30.5% 2.1%, 32.2% 0.9%, 33.9% 2%, 35.6% 1%, 37.3% 2.1%, 39% 0.9%, 40.7% 2%, 42.4% 1%, 44.1% 2.1%, 45.8% 0.9%, 47.5% 2%, 49.2% 1%, 50.9% 2.1%, 52.6% 0.9%, 54.3% 2%, 56% 1%, 57.7% 2.1%, 59.4% 0.9%, 61.1% 2%, 62.8% 1%, 64.5% 2.1%, 66.2% 0.9%, 67.9% 2%, 69.6% 1%, 71.3% 2.1%, 73% 0.9%, 74.7% 2%, 76.4% 1%, 78.1% 2.1%, 79.8% 0.9%, 81.5% 2%, 83.2% 1%, 84.9% 2.1%, 86.6% 0.9%, 88.3% 2%, 90% 1%, 91.7% 2.1%, 93.4% 0.9%, 95.1% 2%, 96.8% 1%, 99.1% 2.1%, 98.7% 4.2%, 99.6% 6.2%, 98.8% 8.3%, 99.5% 10.4%, 98.7% 12.5%, 99.6% 14.6%, 98.8% 16.7%, 99.5% 18.8%, 98.7% 20.9%, 99.6% 23%, 98.8% 25.1%, 99.5% 27.2%, 98.7% 29.3%, 99.6% 31.4%, 98.8% 33.5%, 99.5% 35.6%, 98.7% 37.7%, 99.6% 39.8%, 98.8% 41.9%, 99.5% 44%, 98.7% 46.1%, 99.6% 48.2%, 98.8% 50.3%, 99.5% 52.4%, 98.7% 54.5%, 99.6% 56.6%, 98.8% 58.7%, 99.5% 60.8%, 98.7% 62.9%, 99.6% 65%, 98.8% 67.1%, 99.5% 69.2%, 98.7% 71.3%, 99.6% 73.4%, 98.8% 75.5%, 99.5% 77.6%, 98.7% 79.7%, 99.6% 81.8%, 98.8% 83.9%, 99.5% 86%, 98.7% 88.1%, 99.6% 90.2%, 98.8% 92.3%, 99.5% 94.4%, 98.7% 96.5%, 99% 98%, 97.1% 98.8%, 95.4% 97.7%, 93.7% 99%, 92% 97.8%, 90.3% 98.9%, 88.6% 97.7%, 86.9% 99%, 85.2% 97.8%, 83.5% 98.9%, 81.8% 97.7%, 80.1% 99%, 78.4% 97.8%, 76.7% 98.9%, 75% 97.7%, 73.3% 99%, 71.6% 97.8%, 69.9% 98.9%, 68.2% 97.7%, 66.5% 99%, 64.8% 97.8%, 63.1% 98.9%, 61.4% 97.7%, 59.7% 99%, 58% 97.8%, 56.3% 98.9%, 54.6% 97.7%, 52.9% 99%, 51.2% 97.8%, 49.5% 98.9%, 47.8% 97.7%, 46.1% 99%, 44.4% 97.8%, 42.7% 98.9%, 41% 97.7%, 39.3% 99%, 37.6% 97.8%, 35.9% 98.9%, 34.2% 97.7%, 32.5% 99%, 30.8% 97.8%, 29.1% 98.9%, 27.4% 97.7%, 25.7% 99%, 24% 97.8%, 22.3% 98.9%, 20.6% 97.7%, 18.9% 99%, 17.2% 97.8%, 15.5% 98.9%, 13.8% 97.7%, 12.1% 99%, 10.4% 97.8%, 8.7% 98.9%, 7% 97.7%, 5.3% 99%, 3.6% 97.8%, 1.9% 98.9%, 0.8% 97.8%, 1.2% 95.7%, 0.4% 93.6%, 1.1% 91.5%, 0.5% 89.4%, 1.2% 87.3%, 0.4% 85.2%, 1.1% 83.1%, 0.5% 81%, 1.2% 78.9%, 0.4% 76.8%, 1.1% 74.7%, 0.5% 72.6%, 1.2% 70.5%, 0.4% 68.4%, 1.1% 66.3%, 0.5% 64.2%, 1.2% 62.1%, 0.4% 60%, 1.1% 57.9%, 0.5% 55.8%, 1.2% 53.7%, 0.4% 51.6%, 1.1% 49.5%, 0.5% 47.4%, 1.2% 45.3%, 0.4% 43.2%, 1.1% 41.1%, 0.5% 39%, 1.2% 36.9%, 0.4% 34.8%, 1.1% 32.7%, 0.5% 30.6%, 1.2% 28.5%, 0.4% 26.4%, 1.1% 24.3%, 0.5% 22.2%, 1.2% 20.1%, 0.4% 18%, 1.1% 15.9%, 0.5% 13.8%, 1.2% 11.7%, 0.4% 9.6%, 1.1% 7.5%, 0.5% 5.4%, 1.2% 3.3%
+  );
+  filter: drop-shadow(0 10px 8px color-mix(in oklab, var(--foreground) 18%, transparent));
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.paper-ink-violet,
+.paper-ink-green {
+  --foreground: var(--paper-ink);
+  --card-foreground: var(--paper-ink);
+  --muted-foreground: var(--paper-muted);
+  --primary: var(--paper-accent);
+  --primary-foreground: var(--paper-violet);
+  --secondary: color-mix(in oklab, var(--paper-accent) 80%, transparent);
+  --secondary-foreground: var(--paper-violet);
+  --accent: color-mix(in oklab, var(--paper-ink) 20%, transparent);
+  --accent-foreground: var(--paper-ink);
+  --moss-deep: var(--paper-accent);
+  --moss-tint: color-mix(in oklab, var(--paper-ink) 14%, transparent);
+  --moss-border: color-mix(in oklab, var(--paper-ink) 35%, transparent);
+  --border: color-mix(in oklab, var(--paper-ink) 28%, transparent);
+  --input: color-mix(in oklab, var(--paper-ink) 35%, transparent);
+  color: var(--foreground);
+}
+
+.paper-ink-violet {
+  --primary-foreground: var(--paper-violet);
+  background-color: var(--paper-violet);
+}
+
+.paper-ink-green {
+  --primary-foreground: var(--paper-green);
+  background-color: var(--paper-green);
 }
 
 .paper-cutout:hover,
