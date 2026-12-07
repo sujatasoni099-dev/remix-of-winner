@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 InteractUp content records stay in `src/data/interactUpData.ts` and interactive page areas stay in focused React section components so the supplied ecosystem remains easy to audit and update.
+
+Keep torn-paper panel treatments in `src/styles.css` and apply them through existing section classes so the supplied content and interactions stay unchanged.

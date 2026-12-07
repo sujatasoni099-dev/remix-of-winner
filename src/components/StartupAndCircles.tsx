@@ -129,7 +129,7 @@ export function StartupAndCircles() {
           />
         </div>
 
-        <div className="flex flex-col gap-5 border-y-2 border-primary bg-card py-6 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="paper-cutout paper-ink-violet flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-moss-tint text-primary"><UsersRound aria-hidden="true" className="size-6" /></span>
             <div>
@@ -158,7 +158,7 @@ export function StartupAndCircles() {
           />
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="paper-cutout flex flex-col gap-6 p-5 sm:p-7">
+            <article className="paper-cutout paper-ink-violet flex flex-col gap-6 p-5 sm:p-7">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-md bg-moss-tint text-primary"><BookOpen aria-hidden="true" className="size-5" /></span>
@@ -182,7 +182,7 @@ export function StartupAndCircles() {
               </div>
             </article>
 
-            <article className="paper-cutout flex flex-col gap-6 p-5 sm:p-7">
+            <article className="paper-cutout paper-ink-green flex flex-col gap-6 p-5 sm:p-7">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-md bg-moss-tint text-primary"><Rocket aria-hidden="true" className="size-5" /></span>
