@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, AudioLines, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,40 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [activeHref, setActiveHref] = useState("#home");
   const searchItems = useMemo(() => [...navItems, ...legacyNavItems], []);
   const filteredItems = searchItems.filter((item) =>
     item.label.toLowerCase().includes(query.trim().toLowerCase()),
   );
+
+  useEffect(() => {
+    const header = document.querySelector("header");
+    const updateActiveSection = () => {
+      const activationLine = (header?.getBoundingClientRect().height ?? 0) + 16;
+      const activeItem = [...navItems].reverse().find((item) => {
+        const section = document.getElementById(item.href.slice(1));
+        return section !== null && section.getBoundingClientRect().top <= activationLine;
+      });
+      setActiveHref(activeItem?.href ?? "#home");
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
+    };
+  }, []);
+
+  const paletteByHref: Record<string, string> = {
+    "#home": "lime",
+    "#skill-arena": "periwinkle",
+    "#startup-circles": "forest",
+    "#leadership-vault": "sage",
+    "#partner-with-us": "midnight",
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
@@ -66,15 +96,23 @@ export function Navbar() {
         </div>
 
         <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-2">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <Button
               key={item.href}
               asChild
               size="sm"
-              variant={index === 0 ? "secondary" : "ghost"}
-              className="shrink-0"
+              variant="ghost"
+              className="main-nav-link shrink-0"
+              data-active={activeHref === item.href}
+              data-palette={paletteByHref[item.href] ?? "forest"}
             >
-              <a href={item.href}>{item.label}</a>
+              <a
+                href={item.href}
+                aria-current={activeHref === item.href ? "location" : undefined}
+                onClick={() => setActiveHref(item.href)}
+              >
+                {item.label}
+              </a>
             </Button>
           ))}
         </nav>

@@ -6,3 +6,4 @@
 - [x] Add functional speaking, streak/certificate, matchmaker, timer, gallery, policy, and partner interactions.
 - [x] Verify desktop/mobile rendering, run focused rules tests, and confirm the preview has no build errors.
 - [x] Apply the reference torn-paper look to colored panels without changing content or interactions.
+- [ ] Replace wavy panel edges with simple borders and color the active navigation item by section.
