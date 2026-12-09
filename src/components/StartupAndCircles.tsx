@@ -70,7 +70,7 @@ export function StartupAndCircles() {
 
           <div ref={galleryRef} className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-5 pt-2" aria-live="polite">
             {filteredGallery.length ? filteredGallery.map((item, index) => (
-              <article key={item.title} className={`photo-cutout relative flex w-[min(84vw,370px)] shrink-0 snap-start flex-col ${index % 2 === 0 ? "-rotate-1" : "rotate-1"}`}>
+              <article key={item.title} className="photo-cutout color-panel relative flex w-[min(84vw,370px)] shrink-0 snap-start flex-col" data-panel={(["midnight", "forest", "periwinkle", "plum"] as const)[index % 4]}>
                 <span aria-hidden="true" className="tape-strip left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rotate-1" />
                 <div className="relative aspect-[1.65] overflow-hidden bg-pine-dark">
                   <img src={item.image} alt={item.alt} loading="lazy" className="size-full object-cover" />
@@ -109,6 +109,7 @@ export function StartupAndCircles() {
           <ChoiceGroup
             step="01"
             title="Current profile"
+            palette="forest"
             options={profiles.map((profile) => ({ value: profile.value, label: profile.label }))}
             value={profileValue}
             onChange={setProfileValue}
@@ -116,6 +117,7 @@ export function StartupAndCircles() {
           <ChoiceGroup
             step="02"
             title="Priority upskilling"
+            palette="periwinkle"
             options={upskillingPriorities.map((priority) => ({ value: priority.value, label: priority.label }))}
             value={priorityValue}
             onChange={setPriorityValue}
@@ -123,13 +125,14 @@ export function StartupAndCircles() {
           <ChoiceGroup
             step="03"
             title="Weekly commitment"
+            palette="midnight"
             options={commitments.map((commitment) => ({ value: commitment.value, label: commitment.label, detail: commitment.detail }))}
             value={commitmentValue}
             onChange={setCommitmentValue}
           />
         </div>
 
-        <div className="paper-cutout paper-ink-violet flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="paper-cutout color-panel flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-panel="plum">
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-moss-tint text-primary"><UsersRound aria-hidden="true" className="size-6" /></span>
             <div>
@@ -158,7 +161,7 @@ export function StartupAndCircles() {
           />
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="paper-cutout paper-ink-violet flex flex-col gap-6 p-5 sm:p-7">
+            <article className="paper-cutout color-panel flex flex-col gap-6 p-5 sm:p-7" data-panel="midnight">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-md bg-moss-tint text-primary"><BookOpen aria-hidden="true" className="size-5" /></span>
@@ -182,7 +185,7 @@ export function StartupAndCircles() {
               </div>
             </article>
 
-            <article className="paper-cutout paper-ink-green flex flex-col gap-6 p-5 sm:p-7">
+            <article className="paper-cutout color-panel flex flex-col gap-6 p-5 sm:p-7" data-panel="forest">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-md bg-moss-tint text-primary"><Rocket aria-hidden="true" className="size-5" /></span>
@@ -210,18 +213,20 @@ type ChoiceOption = { value: string; label: string; detail?: string };
 function ChoiceGroup({
   step,
   title,
+  palette,
   options,
   value,
   onChange,
 }: {
   step: string;
   title: string;
+  palette: "midnight" | "forest" | "periwinkle" | "plum";
   options: ChoiceOption[];
   value: string;
   onChange: (value: string) => void;
 }) {
   return (
-    <fieldset className="paper-cutout flex flex-col gap-3 p-4 sm:p-5">
+    <fieldset className="paper-cutout color-panel flex flex-col gap-3 p-4 sm:p-5" data-panel={palette}>
       <legend className="sr-only">{title}</legend>
       <div className="flex items-center gap-2">
         <span className="grid size-7 place-items-center rounded-full bg-primary font-mono text-[10px] font-semibold text-primary-foreground">{step}</span>

@@ -41,11 +41,11 @@ export function PartnerHub() {
             description="Colleges can host University Immersion. Brands and companies can meet emerging talent or support a student-led event."
           />
           <div className="grid grid-cols-2 gap-3">
-            <div className="border-l-2 border-primary pl-4">
+            <div className="color-panel p-4" data-panel="forest">
               <p className="font-headline text-3xl font-semibold text-foreground">120+</p>
               <p className="mt-1 text-xs text-muted-foreground">colleges in the Grand Prix</p>
             </div>
-            <div className="border-l-2 border-primary pl-4">
+            <div className="color-panel p-4" data-panel="plum">
               <p className="font-headline text-3xl font-semibold text-foreground">12</p>
               <p className="mt-1 text-xs text-muted-foreground">campus startups incubated</p>
             </div>
@@ -62,7 +62,7 @@ export function PartnerHub() {
           </div>
         </div>
 
-        <div className="paper-cutout relative p-5 sm:p-7 lg:col-span-7">
+        <div className="paper-cutout color-panel relative p-5 sm:p-7 lg:col-span-7" data-panel="midnight">
           <span aria-hidden="true" className="tape-strip right-6 top-0 -translate-y-1/2 rotate-2" />
           <div className="mb-6 flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-md bg-moss-tint text-primary"><Handshake aria-hidden="true" className="size-5" /></span>

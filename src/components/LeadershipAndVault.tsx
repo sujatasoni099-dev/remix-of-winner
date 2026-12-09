@@ -37,8 +37,8 @@ export function LeadershipAndVault() {
       </div>
 
       <div id="governance-vault" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {careerVaultItems.map((item) => (
-          <article key={item.number} className="paper-soft flex min-h-48 flex-col justify-between gap-5 p-5">
+        {careerVaultItems.map((item, index) => (
+          <article key={item.number} className="paper-soft color-panel flex min-h-48 flex-col justify-between gap-5 p-5" data-panel={(["midnight", "forest", "periwinkle", "plum"] as const)[index % 4]}>
             <div className="flex items-start justify-between gap-3">
               <span className="font-mono text-xs font-semibold uppercase text-moss-deep">Charter deed {item.number}</span>
               <Landmark aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
@@ -92,8 +92,8 @@ export function LeadershipAndVault() {
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
-            {roster.map((member) => (
-              <article key={member.name} className="flex items-center gap-3 border-t border-border py-3">
+            {roster.map((member, index) => (
+              <article key={member.name} className="color-panel flex min-h-20 items-center gap-3 p-3" data-panel={(["forest", "periwinkle", "midnight", "plum"] as const)[index % 4]}>
                 {"image" in member ? (
                   <img src={member.image} alt={member.name} loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
                 ) : (

@@ -62,11 +62,11 @@ export function Navbar() {
   }, []);
 
   const paletteByHref: Record<string, string> = {
-    "#home": "lime",
+    "#home": "forest",
     "#skill-arena": "periwinkle",
-    "#startup-circles": "forest",
-    "#leadership-vault": "sage",
-    "#partner-with-us": "midnight",
+    "#startup-circles": "midnight",
+    "#leadership-vault": "plum",
+    "#partner-with-us": "forest",
   };
 
   return (

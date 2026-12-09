@@ -284,7 +284,7 @@ export function SkillArena() {
         />
 
         <div id="speaker-booth" className="grid items-stretch gap-6 lg:grid-cols-12">
-          <div className="paper-cutout relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-7">
+          <div className="paper-cutout color-panel relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-7" data-panel="midnight">
             <span aria-hidden="true" className="tape-strip left-5 top-0 -translate-y-1/2 -rotate-2" />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-mono text-xs font-semibold uppercase text-muted-foreground">Randomized impromptu premise</p>
@@ -354,7 +354,7 @@ export function SkillArena() {
             {isComplete ? <p className="text-sm font-medium text-primary" role="status">Your take is ready for review.</p> : null}
           </div>
 
-          <div className="paper-cutout relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-5">
+          <div className="paper-cutout color-panel relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-5" data-panel="forest">
             <span aria-hidden="true" className="tape-strip right-5 top-0 -translate-y-1/2 rotate-2" />
             <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
               <div>
@@ -385,15 +385,15 @@ export function SkillArena() {
               title="Streak Rewards Ladder — Non-Punitive Honors Ledger"
               description="Exam Pause Protection keeps progress intact. A loss pauses the ladder instead of sending your standing back to zero."
             />
-            <div className="flex items-center gap-3 rounded-md border border-moss-border bg-moss-tint p-3 text-sm text-foreground lg:max-w-sm">
+            <div className="color-panel flex items-center gap-3 rounded-md border border-moss-border bg-moss-tint p-3 text-sm text-foreground lg:max-w-sm" data-panel="forest">
               <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-primary" />
               <span><strong>Exam Pause Protection™ active.</strong> Missed sessions do not erase your progress.</span>
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {progressionStages.map((stage) => (
-              <article key={stage.number} className={`paper-soft relative flex min-h-40 flex-col justify-between gap-4 p-5 ${stage.status === "Current" ? "border-primary" : ""}`}>
+            {progressionStages.map((stage, index) => (
+              <article key={stage.number} className={`paper-soft color-panel relative flex min-h-40 flex-col justify-between gap-4 p-5 ${stage.status === "Current" ? "border-primary" : ""}`} data-panel={(["forest", "periwinkle", "midnight", "plum"] as const)[index % 4]}>
                 <span className="font-mono text-xs font-semibold text-muted-foreground">Stage {stage.number}{stage.status === "Current" ? " · Current" : ""}</span>
                 <div>
                   <h3 className="font-headline text-xl font-semibold text-foreground">{stage.title}</h3>
@@ -405,7 +405,7 @@ export function SkillArena() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <article className="paper-cutout flex flex-col gap-5 p-5 sm:p-7 lg:col-span-5">
+            <article className="paper-cutout color-panel flex flex-col gap-5 p-5 sm:p-7 lg:col-span-5" data-panel="midnight">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Simulation sandbox</p>
                 <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">Interactive Streak Ledger Simulator</h3>
@@ -436,7 +436,7 @@ export function SkillArena() {
               <p className="text-[11px] text-muted-foreground">Demerit preview: first offense {getDemeritMultiplier(1)}× · repeated offense up to {getDemeritMultiplier(3)}×.</p>
             </article>
 
-            <article className="paper-cutout relative flex flex-col gap-5 p-5 sm:p-7 lg:col-span-7">
+            <article className="paper-cutout color-panel relative flex flex-col gap-5 p-5 sm:p-7 lg:col-span-7" data-panel="plum">
               <span aria-hidden="true" className="tape-strip right-6 top-0 -translate-y-1/2 rotate-2" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

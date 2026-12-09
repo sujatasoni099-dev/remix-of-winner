@@ -36,7 +36,7 @@ export function HeroSection() {
         </div>
 
         <div className="relative flex flex-col gap-6 py-2 sm:py-5">
-          <div className="paper-cutout paper-ink-violet flex flex-col gap-6 p-5 sm:p-8 lg:p-10">
+          <div className="paper-cutout color-panel flex flex-col gap-6 p-5 sm:p-8 lg:p-10" data-panel="periwinkle">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-moss-border bg-moss-tint px-3 py-1.5 font-mono text-[11px] font-semibold uppercase text-moss-deep">
                 <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
@@ -81,7 +81,7 @@ export function HeroSection() {
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {stats.map((stat, index) => (
-              <div key={stat.label} className={`paper-soft relative flex min-h-28 flex-col justify-between p-4 ${index % 2 === 0 ? "-rotate-[0.3deg]" : "rotate-[0.3deg]"}`}>
+              <div key={stat.label} className="paper-soft color-panel relative flex min-h-28 flex-col justify-between p-4" data-panel={(["midnight", "forest", "periwinkle", "plum"] as const)[index % 4]}>
                 <span className="font-mono text-[10px] font-semibold uppercase text-muted-foreground">{stat.label}</span>
                 <strong className="font-headline text-2xl font-semibold text-foreground sm:text-3xl">{stat.value}</strong>
                 <span className="text-[11px] text-muted-foreground">{stat.detail}</span>
@@ -111,8 +111,8 @@ export function HeroSection() {
               </div>
             </div>
             <div ref={podsRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-5 pt-2">
-              {livePods.map((pod) => (
-                <article key={pod.number} className="paper-cutout relative flex min-h-56 w-[min(84vw,340px)] shrink-0 snap-start flex-col justify-between gap-5 p-5">
+              {livePods.map((pod, index) => (
+                <article key={pod.number} className="paper-cutout color-panel relative flex min-h-56 w-[min(84vw,340px)] shrink-0 snap-start flex-col justify-between gap-5 p-5" data-panel={(["forest", "midnight", "plum", "periwinkle"] as const)[index % 4]}>
                   <span aria-hidden="true" className="tape-strip left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rotate-1" />
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2">
