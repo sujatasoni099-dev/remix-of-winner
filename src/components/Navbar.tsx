@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, AudioLines, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ export function Navbar() {
   const [teamOpen, setTeamOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeHref, setActiveHref] = useState("#home");
+  const pendingHref = useRef<string | null>(null);
   const searchItems = useMemo(() => [...navItems, ...legacyNavItems], []);
   const filteredItems = searchItems.filter((item) =>
     item.label.toLowerCase().includes(query.trim().toLowerCase()),
@@ -26,6 +27,23 @@ export function Navbar() {
     const header = document.querySelector("header");
     const updateActiveSection = () => {
       const activationLine = (header?.getBoundingClientRect().height ?? 0) + 16;
+      const pendingItem = navItems.find((item) => item.href === pendingHref.current);
+      if (pendingItem) {
+        const pendingSection = document.getElementById(pendingItem.href.slice(1));
+        if (pendingSection) {
+          const bounds = pendingSection.getBoundingClientRect();
+          if (bounds.top > activationLine) {
+            setActiveHref(pendingItem.href);
+            return;
+          }
+          if (bounds.bottom > activationLine) {
+            pendingHref.current = null;
+            setActiveHref(pendingItem.href);
+            return;
+          }
+        }
+        pendingHref.current = null;
+      }
       const activeItem = [...navItems].reverse().find((item) => {
         const section = document.getElementById(item.href.slice(1));
         return section !== null && section.getBoundingClientRect().top <= activationLine;
@@ -109,7 +127,10 @@ export function Navbar() {
               <a
                 href={item.href}
                 aria-current={activeHref === item.href ? "location" : undefined}
-                onClick={() => setActiveHref(item.href)}
+                onClick={() => {
+                  pendingHref.current = item.href;
+                  setActiveHref(item.href);
+                }}
               >
                 {item.label}
               </a>
