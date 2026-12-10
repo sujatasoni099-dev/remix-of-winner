@@ -1,4 +1,4 @@
-import { ArrowUpRight, AudioLines } from "lucide-react";
+import { ArrowUpRight, AudioLines, Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { officialWhatsAppUrl } from "@/data/interactUpData";
@@ -28,9 +28,14 @@ export function SiteFooter() {
             <span className="grid size-9 place-items-center rounded-md bg-moss-tint text-primary"><AudioLines aria-hidden="true" className="size-5" /></span>
             <span className="font-headline text-2xl font-semibold text-foreground">InteractUp</span>
           </a>
-          <Button asChild variant="outline">
-            <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">WhatsApp Direct Concierge <ArrowUpRight aria-hidden="true" /></a>
-          </Button>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Button asChild variant="outline">
+              <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">WhatsApp Direct Concierge <ArrowUpRight aria-hidden="true" /></a>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href="/downloads/interactup-project.zip" download="interactup-project.zip">Download project ZIP <Download aria-hidden="true" /></a>
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
