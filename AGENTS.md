@@ -32,3 +32,5 @@ use the editor.
 InteractUp content records stay in `src/data/interactUpData.ts` and interactive page areas stay in focused React section components so the supplied ecosystem remains easy to audit and update.
 
 Keep square panel borders and semantic palette tokens in `src/styles.css`; use white, Midnight, Forest Green, Periwinkle, and Midnight Plum without changing supplied content or interactions.
+
+The InteractUp AI assistant derives every answer from `src/data/interactUpData.ts` in `src/lib/assistantKnowledge.ts` and runs fully client-side (no model calls), so answers never drift from the page content.

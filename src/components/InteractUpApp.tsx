@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mic2 } from "lucide-react";
 
+import { AssistantWidget } from "@/components/AssistantWidget";
 import { Button } from "@/components/ui/button";
 import { HeroSection } from "@/components/HeroSection";
 import { LeadershipAndVault } from "@/components/LeadershipAndVault";
@@ -48,6 +49,7 @@ export function InteractUpApp() {
         </main>
         <SiteFooter />
       </div>
+      <AssistantWidget />
     </div>
   );
 }
