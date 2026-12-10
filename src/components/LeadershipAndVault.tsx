@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Landmark, ShieldAlert, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ResilientImage } from "@/components/ResilientImage";
 import {
   Dialog,
   DialogContent,
@@ -73,7 +74,7 @@ export function LeadershipAndVault() {
               ][index] ?? "left-1/2 top-0 -translate-x-1/2";
               return (
                 <div key={member.name} className={`absolute z-20 size-14 overflow-hidden rounded-full border-2 border-card bg-secondary shadow-md ${positionClass}`}>
-                  <img src={member.image} alt={member.name} loading="lazy" className="size-full object-cover" />
+                  <ResilientImage src={member.image} alt={member.name} loading="lazy" className="size-full object-cover" />
                 </div>
               );
             })}
@@ -95,7 +96,7 @@ export function LeadershipAndVault() {
             {roster.map((member, index) => (
               <article key={member.name} className="color-panel flex min-h-20 items-center gap-3 p-3" data-panel={(["forest", "periwinkle", "midnight", "plum"] as const)[index % 4]}>
                 {"image" in member ? (
-                  <img src={member.image} alt={member.name} loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
+                  <ResilientImage src={member.image} alt={member.name} loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
                 ) : (
                   <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-moss-tint font-headline text-lg font-semibold text-primary">
                     {member.name.split(" ").map((part) => part[0] ?? "").join("")}

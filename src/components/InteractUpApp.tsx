@@ -6,17 +6,18 @@ import { HeroSection } from "@/components/HeroSection";
 import { LeadershipAndVault } from "@/components/LeadershipAndVault";
 import { Navbar } from "@/components/Navbar";
 import { PartnerHub } from "@/components/PartnerHub";
+import { ResilientImage } from "@/components/ResilientImage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SkillArena } from "@/components/SkillArena";
 import { StartupAndCircles } from "@/components/StartupAndCircles";
-import backgroundAsset from "@/assets/interactup-background.jpg.asset.json";
+import backgroundImage from "@/assets/interactup-background.jpg";
 import { officialWhatsAppUrl } from "@/data/interactUpData";
 
 export function InteractUpApp() {
   return (
     <div className="site-shell">
       <div className="site-wallpaper" aria-hidden="true">
-        <img src={backgroundAsset.url} alt="" />
+        <ResilientImage src={backgroundImage} alt="" className="size-full" />
       </div>
       <div className="relative z-10">
         <Navbar />

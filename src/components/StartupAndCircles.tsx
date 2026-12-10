@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Clock3, RotateCcw, Rocket, UsersRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ResilientImage } from "@/components/ResilientImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   commitments,
@@ -73,7 +74,7 @@ export function StartupAndCircles() {
               <article key={item.title} className="photo-cutout color-panel relative flex w-[min(84vw,370px)] shrink-0 snap-start flex-col" data-panel={(["midnight", "forest", "periwinkle", "plum"] as const)[index % 4]}>
                 <span aria-hidden="true" className="tape-strip left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rotate-1" />
                 <div className="relative aspect-[1.65] overflow-hidden bg-pine-dark">
-                  <img src={item.image} alt={item.alt} loading="lazy" className="size-full object-cover" />
+                  <ResilientImage src={item.image} alt={item.alt} loading="lazy" className="size-full object-cover" />
                   <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 font-mono text-[10px] font-semibold text-primary-foreground">{item.label}</span>
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-5 p-4">

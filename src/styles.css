@@ -475,6 +475,17 @@
   filter: saturate(0.75);
 }
 
+.image-fallback {
+  display: grid;
+  place-items: center;
+  background-color: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.site-wallpaper .image-fallback {
+  background: transparent;
+}
+
 /* Floating InteractUp AI assistant: midnight glass with a periwinkle glow. */
 .assistant-panel {
   --assistant-glow: color-mix(in oklab, var(--periwinkle) 45%, var(--paper-ink));

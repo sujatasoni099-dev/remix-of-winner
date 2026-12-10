@@ -33,6 +33,8 @@ InteractUp content records stay in `src/data/interactUpData.ts` and interactive 
 
 Keep square panel borders and semantic palette tokens in `src/styles.css`; use white, Midnight, Forest Green, Periwinkle, and Midnight Plum without changing supplied content or interactions.
 
+Import app images from local `src/assets/` files so Vite bundles them for external static hosts, and render content images through the shared fallback component.
+
 The InteractUp AI assistant derives every answer from `src/data/interactUpData.ts` in `src/lib/assistantKnowledge.ts` and runs fully client-side (no model calls), so answers never drift from the page content.
 
 Serve fixed visitor downloads from `public/downloads/` and link them with same-origin download anchors so visitors can retrieve files without server logic.

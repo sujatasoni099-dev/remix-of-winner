@@ -1,12 +1,12 @@
-import ananyaPaulAsset from "@/assets/ananya-paul.asset.json";
-import bangaloreMixerAsset from "@/assets/bangalore-mixer.asset.json";
-import devanshRoyAsset from "@/assets/devansh-roy.asset.json";
-import grandPrixAsset from "@/assets/grand-prix.asset.json";
-import kabirSharmaAsset from "@/assets/kabir-sharma.asset.json";
-import mockPressAsset from "@/assets/mock-press.asset.json";
-import newDelhiImmersionAsset from "@/assets/new-delhi-immersion.asset.json";
-import rheaSenAsset from "@/assets/rhea-sen.asset.json";
-import wellnessRetreatAsset from "@/assets/wellness-retreat.asset.json";
+import ananyaPaulImage from "@/assets/ananya-paul.jpg";
+import bangaloreMixerImage from "@/assets/bangalore-mixer.jpg";
+import devanshRoyImage from "@/assets/devansh-roy.jpg";
+import grandPrixImage from "@/assets/grand-prix.jpg";
+import kabirSharmaImage from "@/assets/kabir-sharma.jpg";
+import mockPressImage from "@/assets/mock-press.jpg";
+import newDelhiImmersionImage from "@/assets/new-delhi-immersion.jpg";
+import rheaSenImage from "@/assets/rhea-sen.jpg";
+import wellnessRetreatImage from "@/assets/wellness-retreat.jpg";
 
 export const officialWhatsAppUrl = "https://chat.whatsapp.com";
 
@@ -191,7 +191,7 @@ export const galleryItems = [
     label: "Oratory Lab",
     description: "A short speaker session hosted by Shweta Shukla, SRCC and TEDx Speaker.",
     note: "18:30 IST",
-    image: grandPrixAsset.url,
+    image: grandPrixImage,
     alt: "University orators presenting on a stage during a debate event.",
   },
   {
@@ -200,7 +200,7 @@ export const galleryItems = [
     label: "National stage",
     description: "A parliamentary clash for the top 64 varsity speakers.",
     note: "Registration: Open",
-    image: grandPrixAsset.url,
+    image: grandPrixImage,
     alt: "A university debate auditorium with student orators at podiums.",
   },
   {
@@ -209,7 +209,7 @@ export const galleryItems = [
     label: "Offline fellowship",
     description: "Coffee sessions connecting tech founders, CA rank holders, and debate fellows.",
     note: "Koramangala Hub",
-    image: bangaloreMixerAsset.url,
+    image: bangaloreMixerImage,
     alt: "Students and early-career builders meeting at a Bangalore campus lounge.",
   },
   {
@@ -218,7 +218,7 @@ export const galleryItems = [
     label: "Experiential academy",
     description: "Four days of consulting cases, oratory mastery, and policy debates.",
     note: "Cohort: 40 seats",
-    image: newDelhiImmersionAsset.url,
+    image: newDelhiImmersionImage,
     alt: "University students working together in a New Delhi seminar hall.",
   },
   {
@@ -227,7 +227,7 @@ export const galleryItems = [
     label: "Tournament crucible",
     description: "Simulated crises and cross-examination for clear, composed answers.",
     note: "Recorded vault",
-    image: mockPressAsset.url,
+    image: mockPressImage,
     alt: "A mock press conference setup with microphones and student speakers.",
   },
   {
@@ -236,7 +236,7 @@ export const galleryItems = [
     label: "Mental clarity",
     description: "A non-evaluative circle for imposter syndrome, burnout, and social hesitation.",
     note: "Zero pressure",
-    image: wellnessRetreatAsset.url,
+    image: wellnessRetreatImage,
     alt: "Students in a calm outdoor circle sharing and listening together.",
   },
 ] as const;
@@ -346,25 +346,25 @@ export const currentCommittee = [
     name: "Kabir Sharma",
     role: "President • Tech Corridors",
     affiliation: "IIT Delhi • B.Tech CS",
-    image: kabirSharmaAsset.url,
+    image: kabirSharmaImage,
   },
   {
     name: "Rhea Sen",
     role: "Chief Debate Marshal",
     affiliation: "St. Xavier's Mumbai",
-    image: rheaSenAsset.url,
+    image: rheaSenImage,
   },
   {
     name: "Devansh Roy",
     role: "Head of Curriculum",
     affiliation: "Delhi NCR • SRCC Alum",
-    image: devanshRoyAsset.url,
+    image: devanshRoyImage,
   },
   {
     name: "Ananya Paul",
     role: "Sanctuary Trustee",
     affiliation: "Pune Chapter • Psychology",
-    image: ananyaPaulAsset.url,
+    image: ananyaPaulImage,
   },
 ] as const;
 
