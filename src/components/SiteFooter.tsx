@@ -1,4 +1,4 @@
-import { ArrowUpRight, AudioLines, Download } from "lucide-react";
+import { ArrowUpRight, AudioLines } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { officialWhatsAppUrl } from "@/data/interactUpData";
@@ -31,9 +31,6 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button asChild variant="outline">
               <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">WhatsApp Direct Concierge <ArrowUpRight aria-hidden="true" /></a>
-            </Button>
-            <Button asChild variant="secondary">
-              <a href="/downloads/interactup-project.zip" download="interactup-project.zip">Download project ZIP <Download aria-hidden="true" /></a>
             </Button>
           </div>
         </div>
