@@ -38,3 +38,7 @@ Import app images from local `src/assets/` files so Vite bundles them for extern
 The InteractUp AI assistant derives every answer from `src/data/interactUpData.ts` in `src/lib/assistantKnowledge.ts` and runs fully client-side (no model calls), so answers never drift from the page content.
 
 Serve fixed visitor downloads from `public/downloads/` and link them with same-origin download anchors so visitors can retrieve files without server logic.
+
+Keep the slim home hero separate from HomeHighlights so community details and the live-pod anchor remain independently navigable.
+
+Keep owner-editable WhatsApp invite and recipient settings in src/data/contact.ts so all contact links share one configuration.

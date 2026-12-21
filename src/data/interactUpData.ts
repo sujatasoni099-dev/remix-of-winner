@@ -8,7 +8,9 @@ import newDelhiImmersionImage from "@/assets/new-delhi-immersion.jpg";
 import rheaSenImage from "@/assets/rhea-sen.jpg";
 import wellnessRetreatImage from "@/assets/wellness-retreat.jpg";
 
-export const officialWhatsAppUrl = "https://chat.whatsapp.com";
+import { WHATSAPP_INVITE_URL } from "@/data/contact";
+
+export const officialWhatsAppUrl = WHATSAPP_INVITE_URL;
 
 export const navItems = [
   { label: "Home", href: "#home" },

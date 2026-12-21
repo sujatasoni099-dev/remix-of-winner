@@ -8,3 +8,6 @@
 - [x] Keep colored panels square with simple borders and color the active navigation item by section.
 - [x] Remove the project ZIP download option at the user's request.
 - [x] Bundle all page images with static imports and add graceful image fallbacks for external production hosts.
+- [x] Slim the hero, separate highlights, tighten the phone header, and update team access copy.
+- [x] Centralize WhatsApp configuration and verify contact URL behavior.
+- [x] Verify the preview and layout at 390px and 1280px.

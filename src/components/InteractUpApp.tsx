@@ -2,6 +2,7 @@ import { ArrowUpRight, Mic2 } from "lucide-react";
 
 import { AssistantWidget } from "@/components/AssistantWidget";
 import { Button } from "@/components/ui/button";
+import { HomeHighlights } from "@/components/HomeHighlights";
 import { HeroSection } from "@/components/HeroSection";
 import { LeadershipAndVault } from "@/components/LeadershipAndVault";
 import { Navbar } from "@/components/Navbar";
@@ -23,6 +24,7 @@ export function InteractUpApp() {
         <Navbar />
         <main>
           <HeroSection />
+          <HomeHighlights />
           <SkillArena />
           <StartupAndCircles />
           <LeadershipAndVault />

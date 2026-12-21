@@ -72,7 +72,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
-        <div className="flex min-h-16 items-center justify-between gap-3">
+        <div className="flex min-h-12 items-center sm:min-h-16 justify-between gap-3">
           <a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="InteractUp home">
             <span className="grid size-9 place-items-center rounded-lg border border-moss-border bg-moss-tint text-moss-deep">
               <AudioLines aria-hidden="true" className="size-5" />
@@ -113,14 +113,14 @@ export function Navbar() {
           </div>
         </div>
 
-        <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-2">
+        <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-1 sm:pb-2">
           {navItems.map((item) => (
             <Button
               key={item.href}
               asChild
               size="sm"
               variant="ghost"
-              className="main-nav-link shrink-0"
+              className="main-nav-link h-7 shrink-0 px-2 text-[11px] sm:h-8 sm:px-3 sm:text-xs"
               data-active={activeHref === item.href}
               data-palette={paletteByHref[item.href] ?? "forest"}
             >
@@ -176,7 +176,7 @@ export function Navbar() {
           <DialogHeader>
             <DialogTitle className="font-headline text-2xl">Team access</DialogTitle>
             <DialogDescription>
-              The team portal was not included in the supplied page. Contact the community through its official WhatsApp link for access.
+              Team access is for InteractUp committee members. Message the team on the official WhatsApp community to request access.
             </DialogDescription>
           </DialogHeader>
           <Button asChild>
