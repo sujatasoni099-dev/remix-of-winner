@@ -1,6 +1,6 @@
-// Owner: replace this placeholder with your official WhatsApp community invite URL.
-export const WHATSAPP_INVITE_URL: string = "https://chat.whatsapp.com";
-
-// Owner: fill in your WhatsApp number using digits only, including country code (no + sign).
-// Leave empty to open WhatsApp's recipient picker instead of targeting a number.
-export const WHATSAPP_NUMBER: string = "";
+export const WHATSAPP_INVITE_URL = "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0";
+export const WHATSAPP_NUMBER = "918383848516";
+export const CONTACT_EMAIL = "admin@interactup.in";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/interactup/";
+export const INSTAGRAM_URL = "https://www.instagram.com/interactup/";
+export const INSTAGRAM_EVENTS_URL = "https://www.instagram.com/interactup_competitions_events/";

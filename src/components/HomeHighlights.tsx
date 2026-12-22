@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight, UsersRound } from "lucide-react";
 
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Button } from "@/components/ui/button";
 import { communityPillars, initiatives, livePods, stats } from "@/data/interactUpData";
 import { makeWhatsAppMessageUrl } from "@/lib/whatsapp";
@@ -31,7 +32,7 @@ export function HomeHighlights() {
             {stats.map((stat, index) => (
               <div key={stat.label} className="paper-soft color-panel relative flex min-h-28 flex-col justify-between p-4" data-panel={(["midnight", "forest", "periwinkle", "plum"] as const)[index % 4]}>
                 <span className="font-mono text-[10px] font-semibold uppercase text-muted-foreground">{stat.label}</span>
-                <strong className="font-headline text-2xl font-semibold text-foreground sm:text-3xl">{stat.value}</strong>
+                <strong className="font-headline text-2xl font-semibold text-foreground sm:text-3xl"><AnimatedCounter value={stat.value} /></strong>
                 <span className="text-[11px] text-muted-foreground">{stat.detail}</span>
               </div>
             ))}
@@ -50,8 +51,8 @@ export function HomeHighlights() {
           <div className="flex flex-col gap-4 pt-4" id="live-pod-radar">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Live Pod Radar</p>
-                <h2 className="mt-1 font-headline text-2xl font-semibold text-foreground sm:text-3xl">Starting in the next 45 minutes</h2>
+                <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Live sessions</p>
+                <h2 className="mt-1 font-headline text-2xl font-semibold text-foreground sm:text-3xl">Community sessions</h2>
               </div>
               <div className="hidden gap-2 sm:flex">
                 <Button variant="outline" size="icon" title="Previous pods" aria-label="Previous pods" onClick={() => scrollPods("left")}><ArrowLeft aria-hidden="true" /></Button>

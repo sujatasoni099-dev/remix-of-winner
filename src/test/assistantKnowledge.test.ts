@@ -11,11 +11,10 @@ describe("InteractUp AI answers", () => {
     expect(reply.actions[0]?.href).toBe("#streak-arena");
   });
 
-  it("explains the 2x/3x/4x multipliers and the 32-point threshold", () => {
+  it("does not expose the removed points policy", () => {
     const reply = answerQuestion("how do demerit multipliers work");
-    expect(reply.topicId).toBe("policy");
-    expect(reply.text).toContain("2× multiplier on the first offense, 3× on the second and 4×");
-    expect(reply.text).toContain("32 negative accountability points");
+    expect(reply.topicId).toBe("fallback");
+    expect(reply.text).not.toMatch(/32 negative|2× multiplier|endowment/i);
   });
 
   it("lists every initiative from the site data", () => {
@@ -32,8 +31,8 @@ describe("InteractUp AI answers", () => {
     ["help me find my circle", "circle", "#circle-matchmaker"],
     ["what is mind nutrients", "mind-nutrients", "#intellectual-hub"],
     ["I need a co-founder for my startup", "startup", "#intellectual-hub"],
-    ["Can my college partner with you?", "partner", "#partner-with-us"],
-    ["is it free to join", "join", "https://chat.whatsapp.com"],
+    ["Can my college partner with you?", "partner", "/colleges"],
+    ["is it free to join", "join", "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"],
   ])("routes %j to %s", (question, topicId, href) => {
     const reply = answerQuestion(question);
     expect(reply.topicId).toBe(topicId);

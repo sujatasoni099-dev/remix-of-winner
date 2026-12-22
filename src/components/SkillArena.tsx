@@ -23,7 +23,7 @@ import {
   speechTopics,
   type TopicCategory,
 } from "@/data/interactUpData";
-import { getDemeritMultiplier, simulateStreakResult, type StreakState } from "@/lib/interactUpRules";
+import { simulateStreakResult, type StreakState } from "@/lib/interactUpRules";
 import { makeWhatsAppMessageUrl } from "@/lib/whatsapp";
 
 type RecognitionResultLike = ArrayLike<{ transcript: string }>;
@@ -197,7 +197,7 @@ export function SkillArena() {
   const completedPods = Math.min(streak.pods, 50);
   const sovereignProgress = Math.min(100, Math.round((completedPods / 50) * 100));
   const currentMilestone = milestoneOptions.find((option) => option.value === milestone)?.value ?? "Oratory Achievement";
-  const postText = `Delighted to share that I just hit the ${currentMilestone} milestone on @InteractUp!\n\n${highlight}\n\n100% peer-directed, zero corporate nonsense. Next stop: National Oratory Grand Prix 2026. #InteractUp #PublicSpeaking #Leadership${certificateReference ? `\n\nPractice certificate reference: ${certificateReference}` : ""}`;
+  const postText = `Delighted to share that I just hit the ${currentMilestone} milestone on @InteractUp!\n\n${highlight}\n\nFree, peer-led practice and learning. Next stop: National Oratory Grand Prix 2026. #InteractUp #PublicSpeaking #Leadership${certificateReference ? `\n\nPractice certificate reference: ${certificateReference}` : ""}`;
 
   const chooseTopic = (category: TopicCategory) => {
     setTopicCategory(category);
@@ -278,8 +278,8 @@ export function SkillArena() {
     <section id="skill-arena" className="bg-bg-soft py-16 sm:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Oratory Lab Workbench"
-          title="Stage Anxiety Annihilator — The 30-Second Speaker Booth"
+          eyebrow="Speaking practice"
+          title="30-Second Speaker Booth"
           description="Shuffle an impromptu premise, face the clock, and review fluency, pace, filler words, and premise cohesion."
         />
 
@@ -381,13 +381,13 @@ export function SkillArena() {
         <div id="streak-arena" className="flex flex-col gap-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow="Non-punitive gamification"
-              title="Streak Rewards Ladder — Non-Punitive Honors Ledger"
+              eyebrow="Keep your progress"
+              title="Streak Rewards"
               description="Exam Pause Protection keeps progress intact. A loss pauses the ladder instead of sending your standing back to zero."
             />
             <div className="color-panel flex items-center gap-3 rounded-md border border-moss-border bg-moss-tint p-3 text-sm text-foreground lg:max-w-sm" data-panel="forest">
               <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-primary" />
-              <span><strong>Exam Pause Protection™ active.</strong> Missed sessions do not erase your progress.</span>
+              <span><strong>Exam Pause Protection active.</strong> Missed sessions do not erase your progress.</span>
             </div>
           </div>
 
@@ -408,7 +408,7 @@ export function SkillArena() {
             <article className="paper-cutout color-panel flex flex-col gap-5 p-5 sm:p-7 lg:col-span-5" data-panel="midnight">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Simulation sandbox</p>
-                <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">Interactive Streak Ledger Simulator</h3>
+                <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">Streak Simulator</h3>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">Try a win or loss and see your standing update without resetting.</p>
               </div>
               <div className="flex items-center justify-between gap-3 rounded-md bg-bg-soft p-4">
@@ -433,15 +433,14 @@ export function SkillArena() {
                 <Button className="flex-1" variant="outline" onClick={() => handleStreakAction("loss")}>Simulate loss (pauses)</Button>
                 <Button variant="outline" size="icon" title="Reset simulator" aria-label="Reset simulator" onClick={resetSimulator}><RotateCcw aria-hidden="true" /></Button>
               </div>
-              <p className="text-[11px] text-muted-foreground">Demerit preview: first offense {getDemeritMultiplier(1)}× · repeated offense up to {getDemeritMultiplier(3)}×.</p>
             </article>
 
             <article className="paper-cutout color-panel relative flex flex-col gap-5 p-5 sm:p-7 lg:col-span-7" data-panel="plum">
               <span aria-hidden="true" className="tape-strip right-6 top-0 -translate-y-1/2 rotate-2" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Credential syndication</p>
-                  <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">Viral LinkedIn Portfolio Post Builder</h3>
+                  <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Share your progress</p>
+                  <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">LinkedIn Post Builder</h3>
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 font-mono text-[10px] text-secondary-foreground"><Award aria-hidden="true" className="size-3.5" /> Practice milestone</span>
               </div>

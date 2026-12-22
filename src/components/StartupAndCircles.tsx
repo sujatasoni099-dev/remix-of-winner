@@ -44,7 +44,7 @@ export function StartupAndCircles() {
         <div className="mx-auto flex max-w-7xl flex-col gap-7 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="Atmosphere & proof of work"
+              eyebrow="Community experiences"
               title="Live experiences and active competitions"
               description="From national oratory arenas in New Delhi to closed-door Bangalore builder retreats."
             />
@@ -101,7 +101,7 @@ export function StartupAndCircles() {
 
       <div id="circle-matchmaker" className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Precision placement"
+          eyebrow="Find your community"
           title="Find your perfect circle"
           description="Choose your background, the skill you want to grow, and the time you can give. Get a cohort suggestion straight away."
         />
@@ -139,7 +139,7 @@ export function StartupAndCircles() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-secondary px-2.5 py-1 font-mono text-[10px] font-semibold uppercase text-secondary-foreground">Optimal match found</span>
-                <span className="font-mono text-xs text-muted-foreground">98.4% affinity</span>
+                <span className="font-mono text-xs text-muted-foreground">Based on your choices</span>
               </div>
               <h3 className="mt-2 font-headline text-2xl font-semibold text-foreground">{selectedProfile?.cohort ?? "Your InteractUp circle"}</h3>
               <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
@@ -156,9 +156,9 @@ export function StartupAndCircles() {
       <div id="intellectual-hub" className="bg-bg-soft py-14 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Intellectual capital"
-            title="Peer Intellectual Hub & Builder Launchpad"
-            description="Two pillars of actionable student excellence: analytical peer teaching and cross-discipline venture co-founding."
+            eyebrow="Learn together"
+            title="Peer learning & Startup Launchpad"
+            description="Learn from peers and connect with complementary skills to develop your ideas."
           />
 
           <div className="grid gap-5 lg:grid-cols-2">
@@ -190,7 +190,7 @@ export function StartupAndCircles() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-md bg-moss-tint text-primary"><Rocket aria-hidden="true" className="size-5" /></span>
-                  <div><p className="font-mono text-[10px] font-semibold uppercase text-moss-deep">12 campus startups incubated</p><h3 className="font-headline text-2xl font-semibold text-foreground">Startup Launchpad</h3></div>
+                  <div><p className="font-mono text-[10px] font-semibold uppercase text-moss-deep">Build with complementary skills</p><h3 className="font-headline text-2xl font-semibold text-foreground">Startup Launchpad</h3></div>
                 </div>
               </div>
               <p className="text-sm leading-6 text-muted-foreground">A multi-discipline matchmaker pairing technical builders, finance strategists, and strong storytellers to help ideas find execution.</p>

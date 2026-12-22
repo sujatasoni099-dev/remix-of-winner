@@ -8,6 +8,8 @@ import newDelhiImmersionImage from "@/assets/new-delhi-immersion.jpg";
 import rheaSenImage from "@/assets/rhea-sen.jpg";
 import wellnessRetreatImage from "@/assets/wellness-retreat.jpg";
 
+export { collegeIntro, collegeBenefits } from "@/data/colleges";
+
 import { WHATSAPP_INVITE_URL } from "@/data/contact";
 
 export const officialWhatsAppUrl = WHATSAPP_INVITE_URL;
@@ -16,7 +18,7 @@ export const navItems = [
   { label: "Home", href: "#home" },
   { label: "Skill Arena", href: "#skill-arena" },
   { label: "Startup & Circles", href: "#startup-circles" },
-  { label: "Leadership & Vault", href: "#leadership-vault" },
+  { label: "Leadership", href: "#leadership-vault" },
   { label: "Partner With Us", href: "#partner-with-us" },
 ] as const;
 
@@ -27,7 +29,7 @@ export const legacyNavItems = [
   { label: "Streak Arena", href: "#streak-arena" },
   { label: "Circle Matchmaker", href: "#circle-matchmaker" },
   { label: "Immersion 2026", href: "#experience-gallery" },
-  { label: "Executive Career Vault", href: "#governance-vault" },
+  { label: "Committee Benefits", href: "#governance-vault" },
   { label: "Impact & Roster", href: "#roster-section" },
   { label: "Mind Nutrients", href: "#intellectual-hub" },
   { label: "Startup Launch", href: "#intellectual-hub" },
@@ -39,20 +41,24 @@ export const announcements = [
   "Mrs. Shukla's Fluency Chapters",
 ] as const;
 
+export const organizationFacts = {
+  members: "6,000+ community members", campuses: "45+ campuses", initiatives: "13 initiatives", access: "100% free",
+  status: "Registered national-level NGO", founded: 2025, location: "Delhi", tagline: "Learn. Connect. Grow.",
+} as const;
+
 export const stats = [
-  { value: "5,400+", label: "Active members", detail: "Across 180+ universities" },
-  { value: "14+", label: "Initiatives", detail: "Sprints, labs, debates" },
-  { value: "100% Free", label: "Admission fee", detail: "Zero gatekeeping policy" },
-  { value: "400+", label: "Cases solved", detail: "Peer-led strategy sessions" },
+  { value: "6,000+", label: "Community members", detail: "A national youth community" },
+  { value: "45+", label: "Campuses", detail: "Connected across India" },
+  { value: "13", label: "Initiatives", detail: "Speaking, learning and leadership" },
+  { value: "100%", label: "Free", detail: "Free for students" },
 ] as const;
 
 export const initiatives = [
   { name: "Oratory Lab", group: "Speak", detail: "Build conviction through short, low-stakes practice." },
-  { name: "Live Pod Radar", group: "Speak", detail: "Find peer-led sessions and claim an open seat." },
   { name: "30-Second Speaker Booth", group: "Speak", detail: "Practice an impromptu premise and review your delivery." },
-  { name: "National Oratory Grand Prix", group: "Compete", detail: "A parliamentary arena for varsity speakers." },
+  { name: "National Oratory Grand Prix", group: "Compete", detail: "A national competition for student speakers." },
   { name: "Streak Rewards Ladder", group: "Grow", detail: "Keep progress through exams and missed sessions." },
-  { name: "LinkedIn Portfolio Builder", group: "Grow", detail: "Turn a real milestone into a shareable career story." },
+  { name: "LinkedIn Post Builder", group: "Grow", detail: "Turn a real milestone into a shareable career story." },
   { name: "Circle Matchmaker", group: "Connect", detail: "Find active peers around your goals and schedule." },
   { name: "University Immersion", group: "Learn", detail: "Four days of casing, oratory, and policy debate." },
   { name: "Bangalore Chapter Mixer", group: "Connect", detail: "Meet founders, finance aspirants, and debate fellows." },
@@ -60,13 +66,11 @@ export const initiatives = [
   { name: "Wellness & Authentic Bonds", group: "Connect", detail: "A non-evaluative space for honest peer support." },
   { name: "Mind Nutrients", group: "Learn", detail: "Peer teaching in cases, economics, and game theory." },
   { name: "Startup Launchpad", group: "Build", detail: "Match complementary skills and test early ideas." },
-  { name: "Executive Career Vault", group: "Lead", detail: "Leadership letters, credentials, and alumni access." },
-  { name: "Impact & Roster", group: "Lead", detail: "A visible record of elected community leadership." },
-  { name: "Peer Strategy Sessions", group: "Learn", detail: "400+ peer-led cases and strategy conversations." },
+  { name: "Committee Benefits", group: "Lead", detail: "Leadership letters, credentials, and alumni access." },
 ] as const;
 
 export const communityPillars = [
-  { title: "Find your voice", detail: "Oratory practice without ego or corporate noise.", mark: "01" },
+  { title: "Find your voice", detail: "Build confidence through supportive speaking practice.", mark: "01" },
   { title: "Find your people", detail: "Support circles built around real student goals.", mark: "02" },
   { title: "Build what matters", detail: "Peer learning, startup tests, and lasting friendships.", mark: "03" },
 ] as const;
@@ -166,13 +170,13 @@ export const progressionStages = [
   {
     number: "04",
     title: "Sovereign Fellow",
-    detail: "Unlocks at 50 pods, with lifetime Core Council eligibility and endowment share.",
+    detail: "Complete 50 pods and explore further community leadership opportunities.",
     status: "50 pods",
   },
 ] as const;
 
 export const milestoneOptions = [
-  { value: "Rhetoric Architect", label: "Annihilated stage fear in Pod 01" },
+  { value: "Rhetoric Architect", label: "Practiced public speaking in Pod 01" },
   { value: "14-Day Oratory Streak", label: "Maintained a 14-day oratory sprint" },
   { value: "Consulting Market Case Finalist", label: "Finalist in a market-entry simulation" },
   { value: "Mentored 5 University Juniors", label: "Mentored 5 university juniors" },
@@ -299,48 +303,16 @@ export const learningTopics = [
 
 export const startupBenefits = [
   "Zero-commission co-founder matchmaking index",
-  "MVP validation teardowns in front of 400+ student early adopters",
+  "MVP feedback from student peers",
   "Pre-seed deck audit with institutional angel networks",
   "Official NGO incubation accreditation for university credits",
 ] as const;
 
 export const careerVaultItems = [
-  {
-    number: "01",
-    title: "Official Executive Offer Letter",
-    detail: "Formal organizational appointment on registered stationery with official stamp and board signatories.",
-    note: "Verified ID: NGO-EXEC-2026-A",
-  },
-  {
-    number: "02",
-    title: "Certificate of Tenure Completion",
-    detail: "Cryptographically signed credential verifying executive hours, initiatives, and leadership impact.",
-    note: "Instant LinkedIn syndication",
-  },
-  {
-    number: "03",
-    title: "Founder & Board Signed LOR",
-    detail: "Personalized letters of recommendation for Ivy League, Y Combinator, Rhodes Scholarship, and tier-1 corporate roles.",
-    note: "Authored per fellow impact",
-  },
-  {
-    number: "04",
-    title: "20-Year Profit Endowment & Board Share",
-    detail: "Long-term reserve honoring foundational contributors across two decades of guild operations.",
-    note: "Irrevocable Trust Covenant",
-  },
-  {
-    number: "05",
-    title: "Community Fund Ratio Distribution",
-    detail: "Annual micro-grants and travel sponsorships for research and national debate summits.",
-    note: "100% transparent audit ledger",
-  },
-  {
-    number: "06",
-    title: "InteractUp Executive Alum Guild",
-    detail: "A lifetime directory linking alumni at McKinsey, Bain, Google, Peak XV, and leading universities.",
-    note: "Private concierge channel",
-  },
+  { number: "01", title: "Official Offer Letter", detail: "An official letter confirming your committee appointment.", note: "Committee appointment" },
+  { number: "02", title: "Certificate of Tenure Completion", detail: "A verifiable certificate with a verification ID recognising your completed tenure.", note: "Tenure recognition" },
+  { number: "03", title: "Letter of Recommendation", detail: "A letter recognising your contributions and leadership in the community.", note: "Leadership contributions" },
+  { number: "04", title: "Alumni Network", detail: "Stay connected with fellow members after your committee tenure.", note: "Continued community connection" },
 ] as const;
 
 export const currentCommittee = [
@@ -375,21 +347,6 @@ export const pastCommittee = [
   { name: "Kavya Iyer", role: "Ex-Debate Marshal", affiliation: "Now at Oxford University" },
   { name: "Sameer Nair", role: "Ex-Head of Pods", affiliation: "Founder at PeerFlow (YC S25)" },
   { name: "Pooja Nambiar", role: "Ex-Trustee", affiliation: "Harvard Law Admit" },
-] as const;
-
-export const accountabilityPolicy = [
-  {
-    title: "Non-Linear Demerit Proportionality & Tiered Multipliers",
-    detail: "Unexcused no-shows to reserved pods carry a 2× multiplier on the first offense, 3× on the second, and up to 4× for repeated violations. This protects peer hosts who prepare cases and moderate breakout rooms.",
-  },
-  {
-    title: "32-Point Peer Review Threshold & Standing Reinstatement",
-    detail: "Accumulating 32 negative accountability points initiates a temporary 14-day lounge sabbatical. Members can clear points by volunteering for peer diagnostic evaluations or submitting research summaries to Mind Nutrients.",
-  },
-  {
-    title: "Daily Tracker Updates & The Right to Appeal",
-    detail: "Daily tracker updates keep commitments visible. Members affected by family emergencies, medical incidents, or official university examinations have an unconditional right to appeal. The elected Sanctuary Trustee reviews appeals within 24 hours.",
-  },
 ] as const;
 
 export const partnerOptions = [

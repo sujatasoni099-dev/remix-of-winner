@@ -1,5 +1,4 @@
 import {
-  accountabilityPolicy,
   announcements,
   careerVaultItems,
   commitments,
@@ -15,9 +14,12 @@ import {
   progressionStages,
   startupBenefits,
   stats,
+  organizationFacts,
+  collegeIntro,
+  collegeBenefits,
   upskillingPriorities,
 } from "@/data/interactUpData";
-import { getDemeritMultiplier, simulateStreakResult } from "@/lib/interactUpRules";
+import { simulateStreakResult } from "@/lib/interactUpRules";
 
 export type AssistantAction = { label: string; href: string };
 
@@ -42,7 +44,7 @@ const initiativeHref: Record<string, string> = {
   "30-Second Speaker Booth": "#speaker-booth",
   "National Oratory Grand Prix": "#experience-gallery",
   "Streak Rewards Ladder": "#streak-arena",
-  "LinkedIn Portfolio Builder": "#streak-arena",
+  "LinkedIn Post Builder": "#streak-arena",
   "Circle Matchmaker": "#circle-matchmaker",
   "University Immersion": "#experience-gallery",
   "Bangalore Chapter Mixer": "#experience-gallery",
@@ -50,7 +52,7 @@ const initiativeHref: Record<string, string> = {
   "Wellness & Authentic Bonds": "#experience-gallery",
   "Mind Nutrients": "#intellectual-hub",
   "Startup Launchpad": "#intellectual-hub",
-  "Executive Career Vault": "#governance-vault",
+  "Committee Benefits": "#governance-vault",
   "Impact & Roster": "#roster-section",
   "Peer Strategy Sessions": "#intellectual-hub",
 };
@@ -60,13 +62,19 @@ const shuklaPod = livePods.find((pod) => pod.host.includes("Shukla"));
 
 const topics: Topic[] = [
   {
+    topicId: "organisation",
+    keywords: ["founded", "registered", "national ngo", "organisation", "organization", "based", "community size", "campuses"],
+    text: `${organizationFacts.status}. Founded in ${organizationFacts.founded}, based in ${organizationFacts.location}. ${organizationFacts.members} · ${organizationFacts.campuses} · ${organizationFacts.initiatives} · ${organizationFacts.access}. ${organizationFacts.tagline}`,
+    actions: [{ label: "About InteractUp", href: "#home" }],
+  },
+  {
     topicId: "initiatives",
-    keywords: ["initiative", "program", "offer", "everything", "all 16", "what do you do", "what is interactup", "about interactup", "activities"],
-    text: `InteractUp runs ${initiatives.length} initiatives:\n${list(initiatives.map((item) => `${item.name} (${item.group}) — ${item.detail}`))}`,
+    keywords: ["initiative", "program", "offer", "everything", "all 13", "what do you do", "what is interactup", "about interactup", "activities"],
+    text: `${organizationFacts.status}, founded ${organizationFacts.founded} and based in ${organizationFacts.location}. ${organizationFacts.members} · ${organizationFacts.campuses} · ${organizationFacts.access}. InteractUp runs ${initiatives.length} initiatives:\n${list(initiatives.map((item) => `${item.name} (${item.group}) — ${item.detail}`))}`,
     actions: [
       { label: "Skill Arena", href: "#skill-arena" },
       { label: "Startup & Circles", href: "#startup-circles" },
-      { label: "Leadership & Vault", href: "#leadership-vault" },
+      { label: "Leadership", href: "#leadership-vault" },
     ],
   },
   {
@@ -84,7 +92,7 @@ const topics: Topic[] = [
   {
     topicId: "linkedin",
     keywords: ["linkedin", "portfolio post", "post builder", "share milestone"],
-    text: "The LinkedIn Portfolio Post Builder turns a real milestone (for example a 14-day oratory sprint or a market-entry case final) into a ready-to-copy post for your profile.",
+    text: "The LinkedIn Post Builder turns a real milestone (for example a 14-day oratory sprint or a market-entry case final) into a ready-to-copy post for your profile.",
     actions: [{ label: "Build a LinkedIn post", href: "#streak-arena" }],
   },
   {
@@ -143,8 +151,8 @@ const topics: Topic[] = [
   },
   {
     topicId: "career-vault",
-    keywords: ["benefit", "offer letter", "lor", "recommendation", "alum", "alumni", "endowment", "20-year", "20 year", "board", "fund", "vault", "career", "credential", "core committee", "what do i get", "perks", "tenure"],
-    text: `National Core Committee benefits (Executive Career Vault):\n${list(careerVaultItems.map((item) => `${item.title} — ${item.detail} (${item.note})`))}`,
+    keywords: ["benefit", "offer letter", "lor", "recommendation", "alum", "alumni", "vault", "career", "credential", "core committee", "what do i get", "perks", "tenure"],
+    text: `National Core Committee benefits (Committee Benefits):\n${list(careerVaultItems.map((item) => `${item.title} — ${item.detail} (${item.note})`))}`,
     actions: [
       { label: "Open the Career Vault", href: "#governance-vault" },
       { label: "Meet the committee", href: "#roster-section" },
@@ -160,16 +168,10 @@ const topics: Topic[] = [
     ],
   },
   {
-    topicId: "policy",
-    keywords: ["accountability", "demerit", "policy", "multiplier", "2x", "3x", "4x", "32", "threshold", "no-show", "no show", "penalty", "points", "appeal", "sabbatical", "rules", "skip"],
-    text: `Accountability & Demerit Policy: an unexcused no-show to a reserved pod carries a ${getDemeritMultiplier(1)}× multiplier on the first offense, ${getDemeritMultiplier(2)}× on the second and ${getDemeritMultiplier(3)}× for repeated violations.\n\n${list(accountabilityPolicy.map((rule) => `${rule.title}: ${rule.detail}`))}`,
-    actions: [{ label: "Read the full policy", href: "#policy-explainer" }],
-  },
-  {
     topicId: "partner",
     keywords: ["partner", "college", "brand", "sponsor", "hire", "collaborat", "company", "companies", "talent", "recruit", "university tie"],
-    text: `Colleges, universities, brands and companies can partner with InteractUp. Pick a collaboration type and the form prepares a WhatsApp inquiry for you:\n${list(partnerOptions)}`,
-    actions: [{ label: "Start a collaboration", href: "#partner-with-us" }],
+    text: `${collegeIntro}\n\nWhat your college gets:\n${list(collegeBenefits.map(item => `${item.title} — ${item.detail}`))}\n\nBrands and companies can also explore a collaboration:\n${list(partnerOptions)}`,
+    actions: [{ label: "For Colleges", href: "/colleges" }, { label: "Start a collaboration", href: "#partner-with-us" }],
   },
   {
     topicId: "join",
@@ -193,7 +195,7 @@ for (const item of initiatives) {
 
 const greeting: AssistantReply = {
   topicId: "greeting",
-  text: "Hi! I'm InteractUp AI ✨ — I answer from everything on this page: all 16 initiatives, the Speaker Booth, streaks, circles, the Core Committee, the demerit policy and partnerships. What would you like to know?",
+  text: "Hi! I'm InteractUp AI — I answer from everything on this page: 13 initiatives, the Speaker Booth, streaks, circles, the Core Committee and partnerships. What would you like to know?",
   actions: [
     { label: "Speaker Booth", href: "#speaker-booth" },
     { label: "Find your circle", href: "#circle-matchmaker" },
@@ -202,11 +204,11 @@ const greeting: AssistantReply = {
 
 const fallback: AssistantReply = {
   topicId: "fallback",
-  text: "I couldn't find that on the InteractUp page. Try asking about the Speaker Booth, streaks and certificates, live pods, Find Your Circle, Mind Nutrients, Startup Launchpad, Core Committee benefits, the demerit policy, or partnerships.",
+  text: "I couldn't find that on the InteractUp page. Try asking about the Speaker Booth, streaks and certificates, live pods, Find Your Circle, Mind Nutrients, Startup Launchpad, Core Committee benefits, or partnerships.",
   actions: [
     { label: "Skill Arena", href: "#skill-arena" },
     { label: "Startup & Circles", href: "#startup-circles" },
-    { label: "Leadership & Vault", href: "#leadership-vault" },
+    { label: "Leadership", href: "#leadership-vault" },
     { label: "Partner With Us", href: "#partner-with-us" },
   ],
 };
@@ -215,7 +217,7 @@ export const starterQuestions = [
   "What happens to my streak if I lose?",
   "How does the 30-Second Speaker Booth work?",
   "What do Core Committee members get?",
-  "How do demerit multipliers work?",
+  "Can my college partner with InteractUp?",
 ] as const;
 
 export const assistantGreeting = greeting;

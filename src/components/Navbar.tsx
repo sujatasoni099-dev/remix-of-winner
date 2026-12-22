@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, AudioLines, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 
+import { Link, useLocation } from "@tanstack/react-router";
+import { Brand } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { legacyNavItems, navItems, officialWhatsAppUrl } from "@/data/interactUpData";
 
 export function Navbar() {
+  const isHome = useLocation().pathname === "/";
   const [searchOpen, setSearchOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -73,19 +76,14 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-12 items-center sm:min-h-16 justify-between gap-3">
-          <a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="InteractUp home">
-            <span className="grid size-9 place-items-center rounded-lg border border-moss-border bg-moss-tint text-moss-deep">
-              <AudioLines aria-hidden="true" className="size-5" />
-            </span>
-            <span className="font-headline text-xl font-semibold text-foreground sm:text-2xl">InteractUp</span>
-          </a>
+          <Link to="/" hash="home" aria-label="InteractUp home"><Brand /></Link>
 
           <div className="hidden items-center gap-2 rounded-full border border-moss-border bg-moss-tint px-3 py-1.5 text-xs font-medium text-moss-deep lg:flex">
             <span aria-hidden="true" className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
               <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
-            <span>14+ initiatives · 5,400+ builders</span>
+            <span>Registered national NGO · Founded 2025</span>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -113,27 +111,11 @@ export function Navbar() {
           </div>
         </div>
 
-        <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-1 sm:pb-2">
+        <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-2">
+          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={!isHome}><Link to="/colleges" aria-current={!isHome ? "page" : undefined}>For Colleges</Link></Button>
           {navItems.map((item) => (
-            <Button
-              key={item.href}
-              asChild
-              size="sm"
-              variant="ghost"
-              className="main-nav-link h-7 shrink-0 px-2 text-[11px] sm:h-8 sm:px-3 sm:text-xs"
-              data-active={activeHref === item.href}
-              data-palette={paletteByHref[item.href] ?? "forest"}
-            >
-              <a
-                href={item.href}
-                aria-current={activeHref === item.href ? "location" : undefined}
-                onClick={() => {
-                  pendingHref.current = item.href;
-                  setActiveHref(item.href);
-                }}
-              >
-                {item.label}
-              </a>
+            <Button key={item.href} asChild size="sm" variant="ghost" className="main-nav-link h-8 shrink-0 px-3 text-xs" data-active={isHome && activeHref === item.href} data-palette={paletteByHref[item.href]}>
+              <Link to="/" hash={item.href.slice(1)} aria-current={isHome && activeHref === item.href ? "location" : undefined} onClick={() => { pendingHref.current = item.href; setActiveHref(item.href); }}>{item.label}</Link>
             </Button>
           ))}
         </nav>
@@ -157,7 +139,7 @@ export function Navbar() {
               filteredItems.map((item) => (
                 <a
                   key={`${item.label}-${item.href}`}
-                  href={item.href}
+                  href={isHome ? item.href : `/${item.href}`}
                   onClick={() => setSearchOpen(false)}
                   className="rounded-md px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >

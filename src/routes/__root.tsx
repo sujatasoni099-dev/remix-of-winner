@@ -81,20 +81,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "InteractUp — Student Builder Guild" },
+      { title: "InteractUp: free public speaking and leadership community, registered national NGO" },
       {
         name: "description",
-        content: "A peer-led oratory studio and builder guild for students across India.",
+        content: "InteractUp: free public speaking and leadership community, registered national NGO",
       },
       { name: "author", content: "InteractUp" },
-      { property: "og:title", content: "InteractUp — Student Builder Guild" },
+      { property: "og:title", content: "InteractUp: free public speaking and leadership community, registered national NGO" },
       {
         property: "og:description",
-        content: "A peer-led oratory studio and builder guild for students across India.",
+        content: "InteractUp: free public speaking and leadership community, registered national NGO",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -111,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,

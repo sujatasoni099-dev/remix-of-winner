@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUpRight, ChevronDown, CornerDownRight, SendHorizontal, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, CornerDownRight, SendHorizontal, MessageCircle, X } from "lucide-react";
 
 import {
   answerQuestion,
@@ -79,10 +79,10 @@ export function AssistantWidget() {
         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="assistant-spark flex size-8 shrink-0 items-center justify-center rounded-full">
-              <Sparkles className="size-4" aria-hidden="true" />
+              <MessageCircle className="size-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate font-headline text-lg font-medium leading-tight">InteractUp AI ✨</h2>
+              <h2 className="truncate font-headline text-lg font-medium leading-tight">InteractUp AI</h2>
               <p className="truncate font-mono text-[10px] uppercase text-muted-foreground">Answers from this page · no sign-in</p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function AssistantWidget() {
             ref={inputRef}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder="Ask about streaks, circles, policy…"
+            placeholder="Ask about streaks, circles, colleges…"
             autoComplete="off"
             className="h-10 min-w-0 flex-1 border border-input bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
           />
@@ -167,7 +167,7 @@ export function AssistantWidget() {
           aria-label="Show InteractUp AI"
           className="assistant-tab fixed bottom-0 right-0 flex h-7 w-9 items-center justify-center"
         >
-          <Sparkles className="size-3.5" aria-hidden="true" />
+          <MessageCircle className="size-3.5" aria-hidden="true" />
         </button>
       ) : null}
 
@@ -180,14 +180,14 @@ export function AssistantWidget() {
             aria-controls="interactup-ai-panel"
             className="flex items-center gap-2 rounded-l-full py-3 pl-4 pr-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <Sparkles className="size-4" aria-hidden="true" />
-            InteractUp AI ✨
+            <MessageCircle className="size-4" aria-hidden="true" />
+            InteractUp AI
           </button>
           <button
             type="button"
             onClick={() => setMode("hidden")}
             aria-label="Hide InteractUp AI"
-            className="mr-1.5 flex size-7 items-center justify-center rounded-full transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-ring"
+            className="mr-1.5 flex size-7 items-center justify-center rounded-full transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring"
           >
             <X className="size-3.5" aria-hidden="true" />
           </button>

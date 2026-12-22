@@ -31,7 +31,7 @@ use the editor.
 
 InteractUp content records stay in `src/data/interactUpData.ts` and interactive page areas stay in focused React section components so the supplied ecosystem remains easy to audit and update.
 
-Keep square panel borders and semantic palette tokens in `src/styles.css`; use white, Midnight, Forest Green, Periwinkle, and Midnight Plum without changing supplied content or interactions.
+Keep square panel borders and semantic corporate palette tokens in `src/styles.css`; apply content corrections through shared data and preserve working tools.
 
 Import app images from local `src/assets/` files so Vite bundles them for external static hosts, and render content images through the shared fallback component.
 
@@ -42,3 +42,9 @@ Serve fixed visitor downloads from `public/downloads/` and link them with same-o
 Keep the slim home hero separate from HomeHighlights so community details and the live-pod anchor remain independently navigable.
 
 Keep owner-editable WhatsApp invite and recipient settings in src/data/contact.ts so all contact links share one configuration.
+
+Keep college content and inquiry formatting in `src/data/colleges.ts`; `/colleges` is a separate public leaf route with client-only contact actions, so chapter enquiries need no server or storage.
+
+Use reusable IntersectionObserver reveals and counters with reduced-motion checks and cleanup; SSR content remains visible without JavaScript.
+
+Use the shared Brand and ContactLinks components for official identity and contact destinations, so every page stays consistent.

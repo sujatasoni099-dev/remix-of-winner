@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Building2, GraduationCap, Handshake, Send } from "lucide-react";
 
+import { ContactLinks } from "@/components/ContactLinks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -37,19 +38,20 @@ export function PartnerHub() {
         <div className="flex flex-col gap-8 lg:col-span-5">
           <SectionHeading
             eyebrow="Partnership desk"
-            title="Make room for more student builders."
+            title="Partner with InteractUp"
             description="Colleges can host University Immersion. Brands and companies can meet emerging talent or support a student-led event."
           />
           <div className="grid grid-cols-2 gap-3">
             <div className="color-panel p-4" data-panel="forest">
-              <p className="font-headline text-3xl font-semibold text-foreground">120+</p>
-              <p className="mt-1 text-xs text-muted-foreground">colleges in the Grand Prix</p>
+              <p className="font-headline text-3xl font-semibold text-foreground">45+</p>
+              <p className="mt-1 text-xs text-muted-foreground">campuses</p>
             </div>
             <div className="color-panel p-4" data-panel="plum">
-              <p className="font-headline text-3xl font-semibold text-foreground">12</p>
-              <p className="mt-1 text-xs text-muted-foreground">campus startups incubated</p>
+              <p className="font-headline text-3xl font-semibold text-foreground">6,000+</p>
+              <p className="mt-1 text-xs text-muted-foreground">community members</p>
             </div>
           </div>
+          <ContactLinks />
           <div className="flex flex-col gap-3">
             <div className="flex items-start gap-3 border-t border-border pt-4">
               <GraduationCap aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />

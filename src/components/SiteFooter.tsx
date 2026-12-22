@@ -1,80 +1,19 @@
-import { ArrowUpRight, AudioLines } from "lucide-react";
-
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Brand } from "@/components/Brand";
+import { ContactLinks } from "@/components/ContactLinks";
 import { Button } from "@/components/ui/button";
 import { officialWhatsAppUrl } from "@/data/interactUpData";
 
-const communityHighlights = [
-  "5,400+ builders",
-  "180+ universities",
-  "400+ peer strategy sessions",
-  "12 campus startups incubated",
-];
-
 export function SiteFooter() {
-  return (
-    <footer className="border-t border-border bg-card">
-      <div className="ticker-track overflow-hidden border-b border-border py-3">
-        <div className="ticker-runner ticker-reverse flex w-max items-center gap-4 pr-4">
-          {[...communityHighlights, ...communityHighlights].map((highlight, index) => (
-            <span key={`${highlight}-${index}`} className="flex items-center gap-4 font-mono text-[10px] font-medium uppercase text-moss-deep">
-              {highlight}<span aria-hidden="true" className="size-1 rounded-full bg-primary" />
-            </span>
-          ))}
-        </div>
+  return <footer className="border-t border-border bg-card">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex flex-col justify-between gap-8 border-b border-border pb-8 sm:flex-row">
+        <div className="flex flex-col gap-3"><Link to="/" hash="home" aria-label="InteractUp home"><Brand /></Link><p className="font-headline text-xl italic text-muted-foreground">Learn. Connect. Grow.</p><p className="max-w-sm text-sm leading-6 text-muted-foreground">Registered national-level youth NGO.<br />Founded in 2025 · Based in Delhi.</p></div>
+        <div className="flex flex-col items-start gap-4"><Button asChild><a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">Join WhatsApp <ArrowUpRight aria-hidden="true" /></a></Button><Link to="/colleges" className="text-sm font-semibold text-primary">For Colleges</Link><Link to="/" hash="partner-with-us" className="text-sm text-muted-foreground">Brand partnerships</Link></div>
       </div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-9 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <a href="#home" className="flex items-center gap-2.5" aria-label="InteractUp home">
-            <span className="grid size-9 place-items-center rounded-md bg-moss-tint text-primary"><AudioLines aria-hidden="true" className="size-5" /></span>
-            <span className="font-headline text-2xl font-semibold text-foreground">InteractUp</span>
-          </a>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Button asChild variant="outline">
-              <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer">WhatsApp Direct Concierge <ArrowUpRight aria-hidden="true" /></a>
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          <FooterColumn title="Ecosystem" links={[
-            { label: "Oratory Lab", href: "#speaker-booth" },
-            { label: "Live Pods", href: "#live-pod-radar" },
-            { label: "Streak Arena", href: "#streak-arena" },
-          ]} />
-          <FooterColumn title="Initiatives" links={[
-            { label: "Circle Matchmaker", href: "#circle-matchmaker" },
-            { label: "Immersion 2026", href: "#experience-gallery" },
-            { label: "Startup Launch", href: "#intellectual-hub" },
-          ]} />
-          <FooterColumn title="Intelligence" links={[
-            { label: "Executive Career Vault", href: "#governance-vault" },
-            { label: "Mind Nutrients", href: "#intellectual-hub" },
-            { label: "Impact & Roster", href: "#roster-section" },
-          ]} />
-          <FooterColumn title="Governance" links={[
-            { label: "Leadership Charter", href: "#leadership-vault" },
-            { label: "Accountability Policy", href: "#policy-explainer" },
-            { label: "Institutional Inquiries", href: "#partner-with-us" },
-          ]} />
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 InteractUp Collegiate Executive Council. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <span title="No privacy policy page was included in the supplied HTML">Privacy Policy</span>
-            <span title="No terms page was included in the supplied HTML">Terms & Conditions</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h2 className="font-mono text-[10px] font-semibold uppercase text-foreground">{title}</h2>
-      {links.map((link) => <a key={link.label} href={link.href} className="text-xs text-muted-foreground transition-colors hover:text-primary">{link.label}</a>)}
+      <div className="flex flex-col gap-6 py-7"><ContactLinks /><p className="text-xs leading-6 text-muted-foreground">6,000+ community members · 45+ campuses · 13 initiatives · 100% free</p></div>
+      <div className="flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground"><p>© 2026 InteractUp. All rights reserved.</p><Link to="/" hash="speaker-booth">Speaking practice</Link><Link to="/" hash="circle-matchmaker">Find your circle</Link><Link to="/" hash="leadership-vault">Leadership</Link></div>
     </div>
-  );
+  </footer>;
 }
