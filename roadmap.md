@@ -13,7 +13,7 @@
 - [x] Verify the preview and layout at 390px and 1280px.
 
 ## Focused credibility pass
-- [ ] Correct organisation facts, public benefits, plain labels and assistant answers.
-- [ ] Apply official branding and shared contact links.
-- [ ] Add For Colleges page and client-only WhatsApp inquiry form.
-- [ ] Add reduced-motion-safe reveals and counters; test tools and 390px/1280px layouts.
+- [x] Correct organisation facts, public benefits, plain labels and assistant answers.
+- [x] Apply official branding and shared contact links.
+- [x] Add For Colleges page and client-only WhatsApp inquiry form.
+- [x] Add reduced-motion-safe reveals and counters; test tools and 390px/1280px layouts.
