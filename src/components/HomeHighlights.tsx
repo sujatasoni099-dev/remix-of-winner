@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { ArrowLeft, ArrowRight, UsersRound } from "lucide-react";
 
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { UpcomingEventsTeaser } from "@/components/UpcomingEventsTeaser";
 import { Button } from "@/components/ui/button";
 import { communityPillars, initiatives, livePods, stats } from "@/data/interactUpData";
 import { makeWhatsAppMessageUrl } from "@/lib/whatsapp";
@@ -86,6 +87,7 @@ export function HomeHighlights() {
             </div>
           </div>
 
+          <UpcomingEventsTeaser />
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <UsersRound aria-hidden="true" className="size-4 text-primary" />
             <span>Peer-led. Inter-collegiate. Free forever.</span>

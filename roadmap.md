@@ -17,3 +17,8 @@
 - [x] Apply official branding and shared contact links.
 - [x] Add For Colleges page and client-only WhatsApp inquiry form.
 - [x] Add reduced-motion-safe reveals and counters; test tools and 390px/1280px layouts.
+
+## Events page
+- [x] Add the supplied 14 events, browser-date status, category filters and signature competitions.
+- [x] Link Events in navigation and add a compact next-two-events home teaser.
+- [x] Test dates, sorting, filters and contact actions; verify 390px/1280px layouts and commit.
