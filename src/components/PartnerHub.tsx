@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SectionHeading } from "@/components/SectionHeading";
+import { PARTNER_INQUIRY_URL } from "@/data/contact";
 import { partnerOptions } from "@/data/interactUpData";
 import { videos } from "@/data/videos";
 import { makeWhatsAppMessageUrl } from "@/lib/whatsapp";
@@ -77,6 +78,9 @@ export function PartnerHub() {
             </div>
           </div>
 
+          {PARTNER_INQUIRY_URL.trim() ? (
+            <Button asChild><a href={PARTNER_INQUIRY_URL} target="_blank" rel="noreferrer">Open partnership form <ArrowUpRight aria-hidden="true" /></a></Button>
+          ) : (
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-xs font-medium text-muted-foreground">
               Organization type
@@ -119,6 +123,7 @@ export function PartnerHub() {
               {status ? <p role="status" className="text-sm font-medium text-primary">{status}</p> : null}
             </div>
           </form>
+          )}
         </div>
       </div>
     </section>

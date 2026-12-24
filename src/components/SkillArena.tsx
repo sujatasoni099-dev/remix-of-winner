@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SectionHeading } from "@/components/SectionHeading";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { videos } from "@/data/videos";
@@ -72,6 +73,61 @@ function formatTime(seconds: number): string {
 }
 
 export function SkillArena() {
+  const [compact, setCompact] = useState(false);
+  const [activeTab, setActiveTab] = useState("speaker");
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1023px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!compact) return;
+    let frame = 0;
+    const targets = [
+      { id: "speaker-booth", tab: "speaker" },
+      { id: "streak-arena", tab: "streak" },
+    ].flatMap(({ id, tab }) => {
+      const element = document.getElementById(id);
+      if (!element) return [];
+      const original = element.scrollIntoView;
+      const reveal = (options?: boolean | ScrollIntoViewOptions) => {
+        setActiveTab(tab);
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          original.call(element, options ?? { behavior: "smooth", block: "start" });
+        });
+      };
+      // Existing assistant actions call the target directly rather than changing the hash.
+      element.scrollIntoView = reveal;
+      return [{ id, element, original, reveal }];
+    });
+    const revealHash = () => {
+      targets.find(({ id }) => `#${id}` === window.location.hash)?.reveal();
+    };
+    const onAnchor = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+      targets.find(({ id }) => `#${id}` === url.hash)?.reveal();
+    };
+    revealHash();
+    document.addEventListener("click", onAnchor, true);
+    window.addEventListener("hashchange", revealHash);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("click", onAnchor, true);
+      window.removeEventListener("hashchange", revealHash);
+      targets.forEach(({ element, original }) => { element.scrollIntoView = original; });
+    };
+  }, [compact]);
+
   const [topicCategory, setTopicCategory] = useState<TopicCategory>("leadership");
   const [topicIndex, setTopicIndex] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -276,18 +332,16 @@ export function SkillArena() {
     ? scores
     : { wordsPerMinute: 135, fillerWords: 1, fluency: 94, cohesion: 98 };
 
-  return (
-    <section id="skill-arena" className="bg-bg-soft py-16 sm:py-20">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
-        <SectionHeading
+  const heading = (
+    <SectionHeading
           eyebrow="Speaking practice"
           title="30-Second Speaker Booth"
           description="Shuffle an impromptu premise, face the clock, and review fluency, pace, filler words, and premise cohesion."
         />
+  );
 
-        <VideoEmbed video={videos.groupDiscussions} compact className="w-full max-w-sm" />
-
-        <div id="speaker-booth" className="grid items-stretch gap-6 lg:grid-cols-12">
+  const booth = (
+    <div id="speaker-booth" className="grid items-stretch gap-6 lg:grid-cols-12">
           <div className="paper-cutout color-panel relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-7" data-panel="midnight">
             <span aria-hidden="true" className="tape-strip left-5 top-0 -translate-y-1/2 -rotate-2" />
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -381,9 +435,10 @@ export function SkillArena() {
             </div>
           </div>
         </div>
+  );
 
-        <div id="streak-arena" className="flex flex-col gap-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+  const streakHeading = (
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Keep your progress"
               title="Streak Rewards"
@@ -394,8 +449,10 @@ export function SkillArena() {
               <span><strong>Exam Pause Protection active.</strong> Missed sessions do not erase your progress.</span>
             </div>
           </div>
+  );
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  const stages = (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {progressionStages.map((stage, index) => (
               <article key={stage.number} className={`paper-soft color-panel relative flex min-h-40 flex-col justify-between gap-4 p-5 ${stage.status === "Current" ? "border-primary" : ""}`} data-panel={(["forest", "periwinkle", "midnight", "plum"] as const)[index % 4]}>
                 <span className="font-mono text-xs font-semibold text-muted-foreground">Stage {stage.number}{stage.status === "Current" ? " · Current" : ""}</span>
@@ -407,9 +464,10 @@ export function SkillArena() {
               </article>
             ))}
           </div>
+  );
 
-          <div className="grid gap-6 lg:grid-cols-12">
-            <article className="paper-cutout color-panel flex flex-col gap-5 p-5 sm:p-7 lg:col-span-5" data-panel="midnight">
+  const simulator = (
+    <article className="paper-cutout color-panel flex flex-col gap-5 p-5 sm:p-7 lg:col-span-5" data-panel="midnight">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase text-moss-deep">Simulation sandbox</p>
                 <h3 className="mt-1 font-headline text-2xl font-semibold text-foreground">Streak Simulator</h3>
@@ -438,8 +496,10 @@ export function SkillArena() {
                 <Button variant="outline" size="icon" title="Reset simulator" aria-label="Reset simulator" onClick={resetSimulator}><RotateCcw aria-hidden="true" /></Button>
               </div>
             </article>
+  );
 
-            <article className="paper-cutout color-panel relative flex flex-col gap-5 p-5 sm:p-7 lg:col-span-7" data-panel="plum">
+  const post = (
+    <article className="paper-cutout color-panel relative flex flex-col gap-5 p-5 sm:p-7 lg:col-span-7" data-panel="plum">
               <span aria-hidden="true" className="tape-strip right-6 top-0 -translate-y-1/2 rotate-2" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -491,14 +551,52 @@ export function SkillArena() {
                 <p className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground"><Check aria-hidden="true" className="size-4 text-primary" /> Simulate a win to unlock a downloadable practice certificate and link it to your post.</p>
               )}
             </article>
-          </div>
+  );
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs text-muted-foreground">
+  const notes = (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs text-muted-foreground">
             <span>Sample scorecard values are for preview; real results depend on browser speech recognition.</span>
             <a href={officialWhatsAppUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-primary">Talk to a WhatsApp coach <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>
           </div>
-        </div>
+  );
 
+  return (
+    <section id="skill-arena" className="bg-bg-soft py-16 sm:py-20">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+        {heading}
+        <VideoEmbed video={videos.groupDiscussions} compact className="w-full max-w-sm" />
+        {compact ? (
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="min-w-0">
+            <TabsList aria-label="Skill Arena activities" className="grid h-auto w-full grid-cols-3 rounded-none">
+              <TabsTrigger value="speaker" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs">Speaker Booth</TabsTrigger>
+              <TabsTrigger value="streak" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs">Streak Ladder</TabsTrigger>
+              <TabsTrigger value="post" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs">Post &amp; Certificate</TabsTrigger>
+            </TabsList>
+            <TabsContent value="speaker" forceMount className="mt-6 data-[state=inactive]:hidden">{booth}</TabsContent>
+            <TabsContent value="streak" forceMount className="mt-6 data-[state=inactive]:hidden">
+              <div id="streak-arena" className="flex flex-col gap-8">
+                {streakHeading}
+                {stages}
+                {simulator}
+                {notes}
+              </div>
+            </TabsContent>
+            <TabsContent value="post" forceMount className="mt-6 data-[state=inactive]:hidden">{post}</TabsContent>
+          </Tabs>
+        ) : (
+          <>
+            {booth}
+            <div id="streak-arena" className="flex flex-col gap-8">
+              {streakHeading}
+              {stages}
+              <div className="grid gap-6 lg:grid-cols-12">
+                {simulator}
+                {post}
+              </div>
+              {notes}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

@@ -28,3 +28,7 @@
 - [x] Add click-to-play Instagram videos to Home, Skill Arena, For Colleges and Partner With Us.
 - [x] Add the supplied winners and milestones below the home videos.
 - [x] Verify the TypeScript build and commit this pass.
+
+- [x] Add compact Skill Arena tabs below 1024px while preserving state and anchor links.
+- [x] Add optional external partner inquiry configuration with the existing form as fallback.
+- [x] Verify tabs, partner behavior, tests, preview, and overflow at 390px and 1280px.
