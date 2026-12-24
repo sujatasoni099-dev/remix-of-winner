@@ -2,11 +2,13 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Building2, GraduationCap, Handshake, Send } from "lucide-react";
 
 import { ContactLinks } from "@/components/ContactLinks";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SectionHeading } from "@/components/SectionHeading";
 import { partnerOptions } from "@/data/interactUpData";
+import { videos } from "@/data/videos";
 import { makeWhatsAppMessageUrl } from "@/lib/whatsapp";
 
 export function PartnerHub() {
@@ -52,6 +54,7 @@ export function PartnerHub() {
             </div>
           </div>
           <ContactLinks />
+          <VideoEmbed video={videos.businessExpos} compact className="w-full max-w-sm" />
           <div className="flex flex-col gap-3">
             <div className="flex items-start gap-3 border-t border-border pt-4">
               <GraduationCap aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />

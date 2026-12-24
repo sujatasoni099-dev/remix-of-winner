@@ -3,6 +3,7 @@ import { ArrowUpRight, Mic2 } from "lucide-react";
 import { AssistantWidget } from "@/components/AssistantWidget";
 import { Button } from "@/components/ui/button";
 import { HomeHighlights } from "@/components/HomeHighlights";
+import { HomeVideoHighlights } from "@/components/HomeVideoHighlights";
 import { HeroSection } from "@/components/HeroSection";
 import { LeadershipAndVault } from "@/components/LeadershipAndVault";
 import { Navbar } from "@/components/Navbar";
@@ -21,6 +22,7 @@ export function InteractUpApp() {
         <main>
           <HeroSection />
           <Reveal><HomeHighlights /></Reveal>
+          <Reveal><HomeVideoHighlights /></Reveal>
           <Reveal><SkillArena /></Reveal>
           <Reveal><StartupAndCircles /></Reveal>
           <Reveal><LeadershipAndVault /></Reveal>

@@ -22,3 +22,9 @@
 - [x] Add the supplied 14 events, browser-date status, category filters and signature competitions.
 - [x] Link Events in navigation and add a compact next-two-events home teaser.
 - [x] Test dates, sorting, filters and contact actions; verify 390px/1280px layouts and commit.
+
+## Videos and navigation
+- [x] Put Home first and place For Colleges and Events after the section links.
+- [x] Add click-to-play Instagram videos to Home, Skill Arena, For Colleges and Partner With Us.
+- [x] Add the supplied winners and milestones below the home videos.
+- [x] Verify the TypeScript build and commit this pass.

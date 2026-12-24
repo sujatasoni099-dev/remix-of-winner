@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SectionHeading } from "@/components/SectionHeading";
+import { VideoEmbed } from "@/components/VideoEmbed";
+import { videos } from "@/data/videos";
 import {
   milestoneOptions,
   officialWhatsAppUrl,
@@ -282,6 +284,8 @@ export function SkillArena() {
           title="30-Second Speaker Booth"
           description="Shuffle an impromptu premise, face the clock, and review fluency, pace, filler words, and premise cohesion."
         />
+
+        <VideoEmbed video={videos.groupDiscussions} compact className="w-full max-w-sm" />
 
         <div id="speaker-booth" className="grid items-stretch gap-6 lg:grid-cols-12">
           <div className="paper-cutout color-panel relative flex flex-col gap-6 p-5 sm:p-7 lg:col-span-7" data-panel="midnight">

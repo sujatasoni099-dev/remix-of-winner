@@ -113,13 +113,13 @@ export function Navbar() {
         </div>
 
         <nav aria-label="Main navigation" className="-mx-1 flex gap-1 overflow-x-auto pb-2">
-          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/colleges"}><Link to="/colleges" aria-current={pathname === "/colleges" ? "page" : undefined}>For Colleges</Link></Button>
-          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/events"}><Link to="/events" aria-current={pathname === "/events" ? "page" : undefined}>Events</Link></Button>
           {navItems.map((item) => (
             <Button key={item.href} asChild size="sm" variant="ghost" className="main-nav-link h-8 shrink-0 px-3 text-xs" data-active={isHome && activeHref === item.href} data-palette={paletteByHref[item.href]}>
               <Link to="/" hash={item.href.slice(1)} aria-current={isHome && activeHref === item.href ? "location" : undefined} onClick={() => { pendingHref.current = item.href; setActiveHref(item.href); }}>{item.label}</Link>
             </Button>
           ))}
+          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/colleges"}><Link to="/colleges" aria-current={pathname === "/colleges" ? "page" : undefined}>For Colleges</Link></Button>
+          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/events"}><Link to="/events" aria-current={pathname === "/events" ? "page" : undefined}>Events</Link></Button>
         </nav>
       </div>
 

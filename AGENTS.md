@@ -50,3 +50,5 @@ Use reusable IntersectionObserver reveals and counters with reduced-motion check
 Use the shared Brand and ContactLinks components for official identity and contact destinations, so every page stays consistent.
 
 Keep the fixed event catalogue and pure date/filter rules in `src/data/events.ts`, with browser-local status computed through the shared date hook after hydration; this keeps the Events page and home teaser consistent without server-time assumptions.
+
+Keep Instagram reel records in `src/data/videos.ts` and render them through the shared `VideoEmbed` click-to-play card, so embeds never autoplay and always retain an Instagram fallback link.

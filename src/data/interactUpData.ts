@@ -18,7 +18,7 @@ export const navItems = [
   { label: "Home", href: "#home" },
   { label: "Skill Arena", href: "#skill-arena" },
   { label: "Startup & Circles", href: "#startup-circles" },
-  { label: "Leadership", href: "#leadership-vault" },
+  { label: "Leadership & Vault", href: "#leadership-vault" },
   { label: "Partner With Us", href: "#partner-with-us" },
 ] as const;
 
@@ -33,6 +33,7 @@ export const legacyNavItems = [
   { label: "Impact & Roster", href: "#roster-section" },
   { label: "Mind Nutrients", href: "#intellectual-hub" },
   { label: "Startup Launch", href: "#intellectual-hub" },
+  { label: "See InteractUp in action", href: "#interactup-in-action" },
 ] as const;
 
 export const announcements = [
