@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Building2, GraduationCap, Handshake, Send } from "lucide-react";
 
 import { ContactLinks } from "@/components/ContactLinks";
@@ -44,6 +45,7 @@ export function PartnerHub() {
             title="Partner with InteractUp"
             description="Colleges can host University Immersion. Brands and companies can meet emerging talent or support a student-led event."
           />
+          <Link to="/brands" className="w-fit text-sm font-medium text-primary underline decoration-gold decoration-2 underline-offset-4">Read the brand partnership overview</Link>
           <div className="grid grid-cols-2 gap-3">
             <div className="color-panel p-4" data-panel="forest">
               <p className="font-headline text-3xl font-semibold text-foreground">45+</p>

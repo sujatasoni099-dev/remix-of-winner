@@ -119,6 +119,7 @@ export function Navbar() {
             </Button>
           ))}
           <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/colleges"}><Link to="/colleges" aria-current={pathname === "/colleges" ? "page" : undefined}>For Colleges</Link></Button>
+          <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/brands"}><Link to="/brands" aria-current={pathname === "/brands" ? "page" : undefined}>For Brands</Link></Button>
           <Button asChild size="sm" variant="ghost" className="main-nav-link shrink-0" data-active={pathname === "/events"}><Link to="/events" aria-current={pathname === "/events" ? "page" : undefined}>Events</Link></Button>
         </nav>
       </div>
