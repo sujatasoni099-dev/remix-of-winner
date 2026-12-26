@@ -22,9 +22,9 @@ export function HomeVideoHighlights() {
     <section id="interactup-in-action" aria-labelledby="interactup-in-action-heading" className="dark-band border-y border-border py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Videos and milestones" title="See InteractUp in action" id="interactup-in-action-heading" />
-        <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:justify-items-center lg:overflow-visible">
           {homeVideos.map((video) => (
-            <VideoEmbed key={video.id} video={video} className="w-[min(82vw,315px)] shrink-0 snap-start lg:w-full" />
+            <VideoEmbed key={video.id} video={video} className="reel-home-card shrink-0 snap-center" />
           ))}
         </div>
 

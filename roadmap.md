@@ -37,3 +37,8 @@
 - [x] Apply corporate palette, shared bands, serif headings, split home hero and navy footer.
 - [x] Load nearby Instagram reel covers with a skeleton and fallback link.
 - [x] Confirm TypeScript without browser checks or new tests.
+
+## Roster removal and full-height reels
+- [x] Remove the roster, unused portrait assets and assistant/search references while preserving benefits.
+- [x] Use a single lazy Instagram script, full-height embeds and six-second title fallback.
+- [x] Confirm TypeScript only; no browser tests, screenshots or new test files.

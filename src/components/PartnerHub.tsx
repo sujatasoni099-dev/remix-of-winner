@@ -57,7 +57,7 @@ export function PartnerHub() {
             </div>
           </div>
           <ContactLinks />
-          <VideoEmbed video={videos.businessExpos} compact className="w-full max-w-sm" />
+          <VideoEmbed video={videos.businessExpos} compact />
           <div className="flex flex-col gap-3">
             <div className="flex items-start gap-3 border-t border-border pt-4">
               <GraduationCap aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />

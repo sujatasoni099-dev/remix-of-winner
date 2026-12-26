@@ -1,20 +1,13 @@
-import { useState } from "react";
-import { ArrowUpRight, Landmark, UsersRound } from "lucide-react";
+import { ArrowUpRight, Landmark } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ResilientImage } from "@/components/ResilientImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   careerVaultItems,
-  currentCommittee,
   officialWhatsAppUrl,
-  pastCommittee,
 } from "@/data/interactUpData";
 
 export function LeadershipAndVault() {
-  const [rosterTenure, setRosterTenure] = useState<"current" | "past">("current");
-  const roster = rosterTenure === "current" ? currentCommittee : pastCommittee;
-
   return (
     <section id="leadership-vault" className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -44,65 +37,7 @@ export function LeadershipAndVault() {
         ))}
       </div>
 
-      <section id="roster-section" className="grid items-center gap-8 border-y border-border py-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="flex flex-col gap-5">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase text-moss-deep">National Core Committee</p>
-            <h3 className="mt-1 font-headline text-3xl font-semibold text-foreground">Elected to lead the work.</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">University leaders guide curriculum, pods, and admissions across the community.</p>
-          </div>
-          <div className="relative mx-auto grid aspect-square w-full max-w-[19rem] place-items-center" aria-label="National Core Committee orbital showcase">
-            <div aria-hidden="true" className="orbit-ring absolute inset-6 rounded-full border border-dashed border-moss-border" />
-            <div className="relative z-10 grid size-24 place-items-center rounded-full border border-moss-border bg-moss-tint text-center text-moss-deep shadow-sm">
-              <div><UsersRound aria-hidden="true" className="mx-auto size-5" /><span className="mt-1 block font-mono text-[10px] font-semibold">CORE<br />IX</span></div>
-            </div>
-            {currentCommittee.map((member, index) => {
-              const positionClass = [
-                "left-1/2 top-0 -translate-x-1/2",
-                "right-0 top-1/2 -translate-y-1/2",
-                "bottom-0 left-1/2 -translate-x-1/2",
-                "left-0 top-1/2 -translate-y-1/2",
-              ][index] ?? "left-1/2 top-0 -translate-x-1/2";
-              return (
-                <div key={member.name} className={`absolute z-20 size-14 overflow-hidden rounded-full border-2 border-card bg-secondary shadow-md ${positionClass}`}>
-                  <ResilientImage src={member.image} alt={member.name} loading="lazy" className="size-full object-cover" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3 className="font-headline text-2xl font-semibold text-foreground">National Core Committee Roster</h3>
-              <p className="mt-1 text-xs text-muted-foreground">Tenure {rosterTenure === "current" ? "2025–2026 (Active)" : "2024–2025"}</p>
-            </div>
-            <div className="flex gap-1 rounded-md border border-border bg-bg-soft p-1" role="group" aria-label="Choose committee tenure">
-              <Button size="sm" variant={rosterTenure === "current" ? "secondary" : "ghost"} aria-pressed={rosterTenure === "current"} onClick={() => setRosterTenure("current")}>2025–2026</Button>
-              <Button size="sm" variant={rosterTenure === "past" ? "secondary" : "ghost"} aria-pressed={rosterTenure === "past"} onClick={() => setRosterTenure("past")}>2024–2025</Button>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
-            {roster.map((member, index) => (
-              <article key={member.name} className="color-panel flex min-h-20 items-center gap-3 p-3" data-panel={(["forest", "periwinkle", "midnight", "plum"] as const)[index % 4]}>
-                {"image" in member ? (
-                  <ResilientImage src={member.image} alt={member.name} loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-moss-tint font-headline text-lg font-semibold text-primary">
-                    {member.name.split(" ").map((part) => part[0] ?? "").join("")}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <h4 className="truncate font-headline text-lg font-semibold text-foreground">{member.name}</h4>
-                  <p className="font-mono text-[10px] font-medium text-primary">{member.role}</p>
-                  <p className="text-[11px] text-muted-foreground">{member.affiliation}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
     </section>
   );

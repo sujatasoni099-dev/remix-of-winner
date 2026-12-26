@@ -1,11 +1,7 @@
-import ananyaPaulImage from "@/assets/ananya-paul.jpg";
 import bangaloreMixerImage from "@/assets/bangalore-mixer.jpg";
-import devanshRoyImage from "@/assets/devansh-roy.jpg";
 import grandPrixImage from "@/assets/grand-prix.jpg";
-import kabirSharmaImage from "@/assets/kabir-sharma.jpg";
 import mockPressImage from "@/assets/mock-press.jpg";
 import newDelhiImmersionImage from "@/assets/new-delhi-immersion.jpg";
-import rheaSenImage from "@/assets/rhea-sen.jpg";
 import wellnessRetreatImage from "@/assets/wellness-retreat.jpg";
 
 export { collegeIntro, collegeBenefits } from "@/data/colleges";
@@ -30,7 +26,6 @@ export const legacyNavItems = [
   { label: "Circle Matchmaker", href: "#circle-matchmaker" },
   { label: "Immersion 2026", href: "#experience-gallery" },
   { label: "Committee Benefits", href: "#governance-vault" },
-  { label: "Impact & Roster", href: "#roster-section" },
   { label: "Mind Nutrients", href: "#intellectual-hub" },
   { label: "Startup Launch", href: "#intellectual-hub" },
   { label: "See InteractUp in action", href: "#interactup-in-action" },
@@ -314,40 +309,6 @@ export const careerVaultItems = [
   { number: "02", title: "Certificate of Tenure Completion", detail: "A verifiable certificate with a verification ID recognising your completed tenure.", note: "Tenure recognition" },
   { number: "03", title: "Letter of Recommendation", detail: "A letter recognising your contributions and leadership in the community.", note: "Leadership contributions" },
   { number: "04", title: "Alumni Network", detail: "Stay connected with fellow members after your committee tenure.", note: "Continued community connection" },
-] as const;
-
-export const currentCommittee = [
-  {
-    name: "Kabir Sharma",
-    role: "President • Tech Corridors",
-    affiliation: "IIT Delhi • B.Tech CS",
-    image: kabirSharmaImage,
-  },
-  {
-    name: "Rhea Sen",
-    role: "Chief Debate Marshal",
-    affiliation: "St. Xavier's Mumbai",
-    image: rheaSenImage,
-  },
-  {
-    name: "Devansh Roy",
-    role: "Head of Curriculum",
-    affiliation: "Delhi NCR • SRCC Alum",
-    image: devanshRoyImage,
-  },
-  {
-    name: "Ananya Paul",
-    role: "Sanctuary Trustee",
-    affiliation: "Pune Chapter • Psychology",
-    image: ananyaPaulImage,
-  },
-] as const;
-
-export const pastCommittee = [
-  { name: "Aarav Mehta", role: "Ex-President (24–25)", affiliation: "Now at McKinsey & Co." },
-  { name: "Kavya Iyer", role: "Ex-Debate Marshal", affiliation: "Now at Oxford University" },
-  { name: "Sameer Nair", role: "Ex-Head of Pods", affiliation: "Founder at PeerFlow (YC S25)" },
-  { name: "Pooja Nambiar", role: "Ex-Trustee", affiliation: "Harvard Law Admit" },
 ] as const;
 
 export const partnerOptions = [

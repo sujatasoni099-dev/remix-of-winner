@@ -2,14 +2,12 @@ import {
   announcements,
   careerVaultItems,
   commitments,
-  currentCommittee,
   galleryItems,
   initiatives,
   learningTopics,
   livePods,
   officialWhatsAppUrl,
   partnerOptions,
-  pastCommittee,
   profiles,
   progressionStages,
   startupBenefits,
@@ -53,7 +51,6 @@ const initiativeHref: Record<string, string> = {
   "Mind Nutrients": "#intellectual-hub",
   "Startup Launchpad": "#intellectual-hub",
   "Committee Benefits": "#governance-vault",
-  "Impact & Roster": "#roster-section",
   "Peer Strategy Sessions": "#intellectual-hub",
 };
 
@@ -98,7 +95,7 @@ const topics: Topic[] = [
   {
     topicId: "live-pods",
     keywords: ["live pod", "pod radar", "pod", "session", "seat", "today", "tonight", "host", "schedule", "timing"],
-    text: `Live Pod Radar — peer-led sessions starting soon:\n${list(livePods.map((pod) => `${pod.time} · ${pod.title} — ${pod.host}, ${pod.hostNote} (${pod.availability})`))}`,
+    text: `Live Pod Radar — peer-led sessions starting soon:\n${list(livePods.map((pod) => `${pod.time} · ${pod.title} — ${pod.hostNote} (${pod.availability})`))}`,
     actions: [{ label: "See live pods", href: "#live-pod-radar" }],
   },
   {
@@ -155,16 +152,6 @@ const topics: Topic[] = [
     text: `National Core Committee benefits (Committee Benefits):\n${list(careerVaultItems.map((item) => `${item.title} — ${item.detail} (${item.note})`))}`,
     actions: [
       { label: "Open the Career Vault", href: "#governance-vault" },
-      { label: "Meet the committee", href: "#roster-section" },
-    ],
-  },
-  {
-    topicId: "roster",
-    keywords: ["president", "committee", "roster", "leader", "who runs", "who leads", "team", "marshal", "trustee", "curriculum"],
-    text: `Current National Core Committee:\n${list(currentCommittee.map((member) => `${member.name} — ${member.role} (${member.affiliation})`))}\n\nPast committee:\n${list(pastCommittee.map((member) => `${member.name} — ${member.role}, ${member.affiliation}`))}`,
-    actions: [
-      { label: "See the roster", href: "#roster-section" },
-      { label: "Committee benefits", href: "#governance-vault" },
     ],
   },
   {
@@ -195,7 +182,7 @@ for (const item of initiatives) {
 
 const greeting: AssistantReply = {
   topicId: "greeting",
-  text: "Hi! I'm InteractUp AI — I answer from everything on this page: 13 initiatives, the Speaker Booth, streaks, circles, the Core Committee and partnerships. What would you like to know?",
+  text: "Hi! I'm InteractUp AI — I answer from everything on this page: 13 initiatives, the Speaker Booth, streaks, circles, committee benefits and partnerships. What would you like to know?",
   actions: [
     { label: "Speaker Booth", href: "#speaker-booth" },
     { label: "Find your circle", href: "#circle-matchmaker" },

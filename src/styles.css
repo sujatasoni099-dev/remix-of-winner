@@ -212,6 +212,14 @@
 .hero-band a:hover { background: var(--navy-secondary); color: var(--ivory); }
 .hero-photo { border: 1px solid var(--brass); padding: .625rem; background: var(--navy-secondary); }
 .site-shell footer a:hover { color: var(--brass); text-decoration: underline; text-underline-offset: .3em; }
+/* Instagram owns the full natural embed height; no fixed aspect or clipping. */
+.reel-card { width: 100%; min-width: 328px; max-width: 340px; margin-inline: auto; align-self: start; }
+.reel-embed { width: 100%; }
+.reel-embed-pending { position: absolute; inset: 0 auto auto 0; visibility: hidden; }
+.reel-embed .instagram-media { width: 100% !important; min-width: 326px !important; max-width: 540px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.reel-embed iframe { display: block; width: 100% !important; }
+.reel-home-card { width: max(328px, 90vw); max-width: 540px; margin-inline: 0; }
+@media (min-width: 1024px) { .reel-home-card { width: 100%; max-width: 340px; margin-inline: auto; } }
 .video-skeleton { background: var(--navy-secondary); }
 .video-skeleton::after { content: ""; position: absolute; inset: 12% 10%; border: 1px solid color-mix(in srgb, var(--ivory) 16%, var(--navy)); }
 @media (min-width: 1024px) {

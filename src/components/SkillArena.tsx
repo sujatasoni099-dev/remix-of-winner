@@ -564,7 +564,7 @@ export function SkillArena() {
     <section id="skill-arena" className="bg-bg-soft py-16 sm:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
         {heading}
-        <VideoEmbed video={videos.groupDiscussions} compact className="w-full max-w-sm" />
+        <VideoEmbed video={videos.groupDiscussions} compact />
         {compact ? (
           <Tabs value={activeTab} onValueChange={setActiveTab} className="min-w-0">
             <TabsList aria-label="Skill Arena activities" className="grid h-auto w-full grid-cols-3 rounded-none">

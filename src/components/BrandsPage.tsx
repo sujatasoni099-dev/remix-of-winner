@@ -57,8 +57,8 @@ export function BrandsPage() {
     <Reveal><section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <h2 className="font-headline text-3xl font-medium text-foreground sm:text-4xl">See it in action</h2>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <VideoEmbed video={videos.businessExpos} compact className="w-full max-w-sm" />
-        <VideoEmbed video={videos.signal} compact className="w-full max-w-sm" />
+        <VideoEmbed video={videos.businessExpos} compact />
+        <VideoEmbed video={videos.signal} compact />
       </div>
     </section></Reveal>
     <Reveal><section id="brand-contact" className="border-t border-border bg-bg-soft py-14"><div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
