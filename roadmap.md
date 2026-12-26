@@ -32,3 +32,8 @@
 - [x] Add compact Skill Arena tabs below 1024px while preserving state and anchor links.
 - [x] Add optional external partner inquiry configuration with the existing form as fallback.
 - [x] Verify tabs, partner behavior, tests, preview, and overflow at 390px and 1280px.
+
+## Corporate blue theme and reel covers
+- [x] Apply corporate palette, shared bands, serif headings, split home hero and navy footer.
+- [x] Load nearby Instagram reel covers with a skeleton and fallback link.
+- [x] Confirm TypeScript without browser checks or new tests.

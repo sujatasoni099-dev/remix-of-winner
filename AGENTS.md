@@ -51,7 +51,7 @@ Use the shared Brand and ContactLinks components for official identity and conta
 
 Keep the fixed event catalogue and pure date/filter rules in `src/data/events.ts`, with browser-local status computed through the shared date hook after hydration; this keeps the Events page and home teaser consistent without server-time assumptions.
 
-Keep Instagram reel records in `src/data/videos.ts` and render them through the shared `VideoEmbed` click-to-play card, so embeds never autoplay and always retain an Instagram fallback link.
+Keep Instagram reel records in `src/data/videos.ts` and render them through the shared `VideoEmbed` viewport-loaded card, so only nearby embeds load and never autoplay and always retain an Instagram fallback link.
 
 Keep Skill Arena state in its parent and force-mount compact tab panels; intercept only its anchor targets so existing scroll actions reveal hidden panels without changing other sections.
 

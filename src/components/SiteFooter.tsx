@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { officialWhatsAppUrl } from "@/data/interactUpData";
 
 export function SiteFooter() {
-  return <footer className="border-t border-border bg-card">
+  return <footer className="dark-band border-t border-border">
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-8 border-b border-border pb-8 sm:flex-row">
         <div className="flex flex-col gap-3"><Link to="/" hash="home" aria-label="InteractUp home"><Brand /></Link><p className="font-headline text-xl italic text-muted-foreground">Learn. Connect. Grow.</p><p className="max-w-sm text-sm leading-6 text-muted-foreground">Registered national-level youth NGO.<br />Founded in 2025 · Based in Delhi.</p></div>

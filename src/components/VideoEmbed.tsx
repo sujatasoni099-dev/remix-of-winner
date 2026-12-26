@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import type { InteractUpVideo } from "@/data/videos";
 
@@ -10,42 +9,48 @@ type VideoEmbedProps = {
 };
 
 export function VideoEmbed({ video, compact = false, className = "" }: VideoEmbedProps) {
+  const cardRef = useRef<HTMLElement>(null);
   const [showEmbed, setShowEmbed] = useState(false);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
   const permalink = `https://www.instagram.com/reel/${video.id}/`;
 
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setShowEmbed(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <article className={`border border-midnight bg-midnight text-primary-foreground ${className}`}>
-      <div className={`mx-auto aspect-[9/16] max-h-[560px] w-full ${compact ? "max-w-60" : "max-w-[315px]"}`}>
-        {showEmbed ? (
+    <article ref={cardRef} className={`border border-midnight bg-midnight text-ivory ${className}`}>
+      <div className={`relative mx-auto aspect-[9/16] max-h-[560px] w-full ${compact ? "max-w-60" : "max-w-[315px]"}`}>
+        {loadedId !== video.id && <div aria-hidden="true" className="video-skeleton absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center">
+          <span className={`font-headline font-medium leading-tight ${compact ? "text-xl" : "text-2xl"}`}>{video.title}</span>
+        </div>}
+        {showEmbed && (
           <iframe
+            key={video.id}
             src={`https://www.instagram.com/reel/${video.id}/embed`}
             title={`${video.title} Instagram video`}
-            loading="lazy"
             allowFullScreen
-            className="size-full border-0"
+            onLoad={() => setLoadedId(video.id)}
+            className={`relative size-full border-0 transition-opacity ${loadedId === video.id ? "opacity-100" : "opacity-0"}`}
           />
-        ) : (
-          <button
-            type="button"
-            aria-label={`Play ${video.title}`}
-            onClick={() => setShowEmbed(true)}
-            className="group flex size-full flex-col items-center justify-center gap-5 p-6 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            <span className="grid size-14 place-items-center rounded-full border border-gold text-gold transition-colors group-hover:bg-gold group-hover:text-primary-foreground">
-              <Play aria-hidden="true" className="ml-1 size-6 fill-current" />
-            </span>
-            <span className={`font-headline font-medium leading-tight ${compact ? "text-xl" : "text-2xl"}`}>{video.title}</span>
-            <span className="font-mono text-[10px] uppercase tracking-wide text-primary-foreground/65">Click to play</span>
-          </button>
         )}
       </div>
-      <div className="flex flex-col gap-3 border-t border-primary-foreground/20 p-4">
-        <p className="text-sm leading-6 text-primary-foreground/75">{video.description}</p>
+      <div className="flex flex-col gap-3 border-t border-ivory/20 p-4">
+        <p className="text-sm leading-6 text-ivory/85">{video.description}</p>
         <a
           href={permalink}
           target="_blank"
           rel="noreferrer"
-          className="w-fit text-sm font-medium text-primary-foreground underline decoration-gold decoration-2 underline-offset-4"
+          className="w-fit text-sm font-medium text-ivory underline decoration-brass decoration-2 underline-offset-4 hover:text-brass"
         >
           Watch on Instagram
         </a>
